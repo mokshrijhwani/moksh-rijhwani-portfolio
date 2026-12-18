@@ -1,16 +1,13 @@
 (()=>{"use strict";
 const $=(s,root=document)=>root.querySelector(s),$$=(s,root=document)=>[...root.querySelectorAll(s)];
-const nav=$(".nav"),menu=$(".menu-toggle");
+const nav=$(".dock nav"),menu=null;
 menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
-$$(".nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false")}));
+$(".dock nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false")}));
 $("#year").textContent=new Date().getFullYear();
-const roles=["BUSINESS INTELLIGENCE","PROCESS IMPROVEMENT","OPERATIONS STRATEGY","WORKFLOW AUTOMATION"];
+const roles=["OPERATIONS & BUSINESS INTELLIGENCE","PROCESS IMPROVEMENT","HEALTHCARE OPERATIONS","WORKFLOW AUTOMATION"];
 const role=$("#role"),reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(role&&!reduceMotion){let index=0;setInterval(()=>{role.animate([{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(-5px)"}],{duration:160}).onfinish=()=>{role.textContent=roles[index=(index+1)%roles.length];role.animate([{opacity:0,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:210})}},2800)}
-const progress=document.createElement("div");progress.className="scroll-progress";progress.setAttribute("aria-hidden","true");progress.innerHTML="<span></span>";document.body.append(progress);let frame=false;
-function updateProgress(){if(frame)return;frame=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.firstElementChild.style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%";frame=false})}
-addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",updateProgress);updateProgress();
-const sections=$$("main section[id]"),links=$$(".nav a");
+const sections=$("main section[id]"),links=$(".dock nav a");
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>{const active=link.hash==="#"+entry.target.id;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")})}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(section=>observer.observe(section))}
 const cases={
 sla:{category:"01 / BUSINESS INTELLIGENCE",title:"SLA Performance Dashboard",tags:["Power BI","DAX","KPI reporting"],summary:"A dashboard concept for bringing service-level performance and operational KPIs into one clear review experience.",challenge:"Operational performance can be difficult to interpret when measures are spread across separate reports. The goal is to make trends, exceptions and follow-up priorities visible in one place.",approach:"Structure consistent KPI definitions, organize service measures into a readable dashboard and use Power BI with DAX to support drill-down analysis.",outcome:"A consolidated performance view designed to help managers spot changes earlier and make informed operational decisions."},
