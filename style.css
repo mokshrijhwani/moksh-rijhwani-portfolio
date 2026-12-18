@@ -366,7 +366,7 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 @media(prefers-reduced-motion:reduce){.response-wave{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}}
 
 
-/* Racing telemetry sweep: the thin red horizon line from the Bhavith reference */
+/* Racing telemetry sweep: darker, faster red horizon line */
 .hero::after{
   content:"";
   position:absolute;
@@ -376,18 +376,18 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   width:100%;
   height:1px;
   pointer-events:none;
-  background:linear-gradient(90deg,transparent 0%,#8e2632 18%,#e33b45 48%,#8e2632 82%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,#54151f 18%,#8d202b 48%,#54151f 82%,transparent 100%);
   background-size:220% 100%;
   background-position:100% 0;
-  opacity:.8;
-  box-shadow:0 0 9px #e33b4540;
-  animation:hero-red-sweep 5.5s linear infinite;
+  opacity:.58;
+  box-shadow:0 0 5px #8d202b26;
+  animation:hero-red-sweep 2.4s linear infinite;
 }
 @keyframes hero-red-sweep{
-  from{background-position:100% 0;opacity:.35}
-  45%{opacity:.85}
-  to{background-position:-120% 0;opacity:.35}
+  from{background-position:100% 0;opacity:.28}
+  45%{opacity:.62}
+  to{background-position:-120% 0;opacity:.28}
 }
 .hero>*:not(.hero-grid){z-index:1}
-@media(max-width:650px){.hero::after{top:52%;opacity:.65}}
-@media(prefers-reduced-motion:reduce){.hero::after{animation:none!important;background-position:50% 0;opacity:.55}}
+@media(max-width:650px){.hero::after{top:52%;opacity:.5}}
+@media(prefers-reduced-motion:reduce){.hero::after{animation:none!important;background-position:50% 0;opacity:.45}}
