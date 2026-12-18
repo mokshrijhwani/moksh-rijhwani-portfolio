@@ -51,6 +51,41 @@ if(!motionQuery.matches){
   });
 }else{document.documentElement.classList.remove("motion-ready")}
 
+
+/* Browser-visible system diagnostics. Browsers intentionally do not expose true system CPU load. */
+const memoryMetric=$("#memory-metric"),memoryDetail=$("#memory-detail");
+const networkMetric=$("#network-metric"),networkDetail=$("#network-detail");
+function updateDiagnostics(){
+  const memory=performance.memory;
+  if(memory&&Number.isFinite(memory.usedJSHeapSize)){
+    const used=memory.usedJSHeapSize/1048576;
+    const limit=memory.jsHeapSizeLimit/1048576;
+    memoryMetric.textContent=used.toFixed(1)+" MB";
+    memoryDetail.textContent="JavaScript heap · "+(Number.isFinite(limit)?limit.toFixed(0)+" MB limit":"browser-reported");
+  }else{
+    memoryMetric.textContent="UNAVAILABLE";
+    memoryDetail.textContent="This browser does not expose JavaScript heap metrics";
+  }
+  const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(!navigator.onLine){
+    networkMetric.textContent="OFFLINE";
+    networkDetail.textContent="Browser reports no network connection";
+  }else if(connection){
+    const type=connection.effectiveType?connection.effectiveType.toUpperCase():"ONLINE";
+    const speed=Number.isFinite(connection.downlink)?connection.downlink+" Mbps":"";
+    networkMetric.textContent=[type,speed].filter(Boolean).join(" · ")||"ONLINE";
+    networkDetail.textContent=Number.isFinite(connection.rtt)?"Estimated RTT · "+connection.rtt+" ms":"Browser-reported connection";
+  }else{
+    networkMetric.textContent="ONLINE";
+    networkDetail.textContent="Connection type is not exposed by this browser";
+  }
+}
+updateDiagnostics();
+window.addEventListener("online",updateDiagnostics);
+window.addEventListener("offline",updateDiagnostics);
+(navigator.connection||navigator.mozConnection||navigator.webkitConnection)?.addEventListener?.("change",updateDiagnostics);
+if(memoryMetric)window.setInterval(updateDiagnostics,5000);
+
 const form=$("#contact-form");
 form?.addEventListener("submit",async event=>{event.preventDefault();if(!form.reportValidity())return;const button=$("button[type=submit]",form),status=$("#form-status"),original=button.innerHTML;button.disabled=true;button.textContent="SENDING…";status.textContent="";
 try{const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{throw new Error("The contact service returned an unreadable response.")}const rejected=data.success===false||data.success==="false"||data.success===0;if(!response.ok||rejected)throw new Error(data.message||"Message delivery could not be confirmed.");form.reset();status.textContent="Thank you. Your message has been sent.";button.textContent="MESSAGE SENT ✓"}catch(error){status.textContent="We couldn't confirm delivery. Please email mokshrijhwani@gmail.com directly.";button.textContent="PLEASE TRY AGAIN ↗";console.error("Portfolio contact form:",error)}finally{setTimeout(()=>{button.disabled=false;button.innerHTML=original},4000)}});
