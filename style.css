@@ -366,27 +366,40 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 @media(prefers-reduced-motion:reduce){.response-wave{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}}
 
 
-/* Fine, compact red telemetry streak and animated live-status signal */
+/* Full-width hairline divider with a travelling red highlight, matching Bhavith's reference */
 .hero::after{
   content:"";
   position:absolute;
   z-index:0;
   top:54%;
-  left:31%;
-  width:38%;
+  left:0;
+  width:100%;
   height:1px;
   pointer-events:none;
-  background:linear-gradient(90deg,transparent 0%,#c32235 22%,#ff4052 50%,#c32235 78%,transparent 100%);
-  background-size:220% 100%;
-  background-position:100% 0;
-  opacity:.95;
-  box-shadow:0 0 4px #ff354866,0 0 9px #ff354833;
-  animation:hero-red-sweep 2.4s linear infinite;
+  background:#741b27;
+  opacity:.72;
+  box-shadow:0 0 3px #a8203026;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:calc(54% - 1px);
+  left:0;
+  width:100%;
+  height:3px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,#ff3448 48%,#ff6672 50%,#ff3448 52%,transparent 100%);
+  background-size:24% 100%;
+  background-repeat:no-repeat;
+  background-position:-24% 0;
+  opacity:.9;
+  filter:drop-shadow(0 0 3px #ff344899);
+  animation:hero-red-sweep 3.2s linear infinite;
 }
 @keyframes hero-red-sweep{
-  from{background-position:100% 0;opacity:.65}
-  45%{opacity:1}
-  to{background-position:-120% 0;opacity:.65}
+  from{background-position:-24% 0}
+  to{background-position:124% 0}
 }
 .hero>*:not(.hero-grid){z-index:1}
 .live{display:inline-flex;align-items:center;gap:7px}
@@ -405,8 +418,11 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   70%{box-shadow:0 0 0 7px #38d88b00,0 0 12px #38d88bcc;opacity:1}
   100%{box-shadow:0 0 0 0 #38d88b00,0 0 8px #38d88b99;opacity:.85}
 }
-@media(max-width:650px){.hero::after{top:52%;left:24%;width:52%}}
+@media(max-width:650px){
+  .hero::after{top:52%}
+  .hero::before{top:calc(52% - 1px)}
+}
 @media(prefers-reduced-motion:reduce){
-  .hero::after{animation:none!important;background-position:50% 0;opacity:.85}
+  .hero::before{animation:none!important;background-position:50% 0;opacity:.8}
   .live-dot{animation:none!important}
 }
