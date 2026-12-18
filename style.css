@@ -7,7 +7,7 @@
   --bg:#04080b;
   --panel:#071016;
   --line:#29353b;
-  --orange:#00d2be;
+  
   --text:#f4f5f5;
   --muted:#8c979c
 }
@@ -93,7 +93,7 @@ body:before{
   display:inline-block;
   width:18px;
   height:1px;
-  background:var(--orange);
+  background:var(--pet);
   vertical-align:middle;
   margin-right:7px
 }
@@ -123,7 +123,7 @@ body:before{
   display:inline-block;
   width:26px;
   height:1px;
-  background:var(--orange);
+  background:var(--pet);
   vertical-align:middle;
   margin:0 10px
 }
@@ -136,7 +136,7 @@ body:before{
 
 .loader-logo span,
 .loader-name span:last-child{
-  color:var(--orange)
+  color:var(--pet)
 }
 
 .loader-name{
@@ -165,7 +165,7 @@ body:before{
 .loader-progress-bar{
   height:100%;
   width:0;
-  background:var(--orange);
+  background:var(--pet);
   animation:progressFill 2.1s 1.15s cubic-bezier(.65,0,.2,1) forwards
 }
 
@@ -180,7 +180,7 @@ body:before{
 }
 
 .loader-status b{
-  color:var(--orange)
+  color:var(--pet)
 }
 
 .loader-footer{
@@ -216,7 +216,7 @@ body:before{
 .brand span,
 em,
 .head h2:before{
-  color:var(--orange)
+  color:var(--pet)
 }
 
 header{
@@ -257,14 +257,14 @@ nav a,
 
 .download,
 .btn{
-  border:1px solid #70401f;
+  border:1px solid #31514f;
   padding:10px 15px
 }
 
 .hot{
-  background:var(--orange);
+  background:var(--pet);
   color:#070707;
-  border-color:var(--orange)
+  border-color:var(--pet)
 }
 
 .menu{
@@ -305,7 +305,7 @@ main{
 
 .panel>label b{
   font-size:16px;
-  color:var(--orange);
+  color:var(--pet);
   margin-right:7px
 }
 
@@ -386,7 +386,7 @@ main{
 }
 
 .hero h1 em{
-  color:var(--orange);
+  color:var(--pet);
   font-style:normal
 }
 
@@ -421,7 +421,7 @@ main{
 .stats b{
   display:block;
   font:600 27px "Barlow Condensed";
-  color:var(--orange);
+  color:var(--pet);
   text-align:center
 }
 
@@ -503,7 +503,7 @@ main{
 
 .aboutGrid li:before{
   content:"⊙";
-  color:var(--orange);
+  color:var(--pet);
   margin-right:8px
 }
 
@@ -551,7 +551,7 @@ main{
   display:inline-block;
   width:20px;
   height:2px;
-  background:var(--orange);
+  background:var(--pet);
   margin:0 8px 6px 0
 }
 
@@ -576,13 +576,13 @@ main{
 }
 
 .timeline article>strong{
-  border:1px solid var(--orange);
+  border:1px solid var(--pet);
   border-radius:50%;
   width:30px;
   height:30px;
   display:grid;
   place-items:center;
-  color:var(--orange);
+  color:var(--pet);
   font:600 12px "Barlow Condensed"
 }
 
@@ -650,7 +650,7 @@ main{
 
 .skills h3{
   font:600 10px "Barlow Condensed";
-  color:var(--orange);
+  color:var(--pet);
   margin:0 0 10px
 }
 
@@ -705,7 +705,7 @@ main{
 
 .projects article>b.projectNumber{
   display:block;
-  color:var(--orange);
+  color:var(--pet);
   font:700 15px "Barlow Condensed";
   line-height:1;
   margin:0 0 4px
@@ -744,7 +744,7 @@ main{
 
 .projects article>div span{
   display:block;
-  color:var(--orange);
+  color:var(--pet);
   font:600 30px "Barlow Condensed";
   line-height:1
 }
@@ -756,12 +756,12 @@ main{
   display:grid;
   place-content:center;
   text-align:center;
-  color:var(--orange);
+  color:var(--pet);
   font-size:35px;
   background:repeating-linear-gradient(
     0deg,
     transparent 0 18px,
-    #ff6a000b 19px 20px
+    #00d2be0b 19px 20px
   )
 }
 
@@ -780,7 +780,7 @@ main{
 
 .projects article>a{
   font:600 9px "Barlow Condensed";
-  color:var(--orange)
+  color:var(--pet)
 }
 
 
@@ -805,7 +805,7 @@ main{
 
 .impact>div{
   aspect-ratio:1;
-  border:1px solid #ff6a00;
+  border:1px solid #00d2be;
   border-radius:50%;
   display:grid;
   place-content:center;
@@ -816,7 +816,7 @@ main{
   background-color:#061019;
   background-size:cover;
   background-position:center;
-  box-shadow:inset 0 0 34px #020609,0 0 16px #ff6a0022
+  box-shadow:inset 0 0 34px #020609,0 0 16px #00d2be22
 }
 
 .impact .impactSla{
@@ -837,8 +837,8 @@ main{
 
 .impact b{
   font:600 39px "Barlow Condensed";
-  color:#ff6a00;
-  text-shadow:0 0 14px #ff6a0044
+  color:#00d2be;
+  text-shadow:0 0 14px #00d2be44
 }
 
 .impact small{
@@ -858,7 +858,7 @@ main{
   border:1px solid #29343a;
   padding:11px;
   text-align:center;
-  color:var(--orange);
+  color:var(--pet);
   font-size:12px
 }
 
@@ -907,12 +907,12 @@ main{
     repeating-linear-gradient(
       0deg,
       transparent 0 40px,
-      #ff6a0009 41px 42px
+      #00d2be09 41px 42px
     ),
     repeating-linear-gradient(
       90deg,
       transparent 0 65px,
-      #ff6a0009 66px 67px
+      #00d2be09 66px 67px
     )
 }
 
@@ -969,7 +969,7 @@ main{
   right:80px;
   top:135px;
   height:2px;
-  background:var(--orange);
+  background:var(--pet);
   transform:rotate(-10deg)
 }
 
@@ -1112,7 +1112,7 @@ main{
 }
 
 .backTop{
-  border:1px solid #70401f;
+  border:1px solid #31514f;
   padding:10px 18px;
   color:#cbd0d2;
   text-decoration:none;
@@ -1125,7 +1125,7 @@ main{
 }
 
 .backTop:hover{
-  background:var(--orange);
+  background:var(--pet);
   color:#070707;
   transform:translateY(-2px)
 }
@@ -1473,7 +1473,7 @@ main{
 }
 
 #btcPrice{
-  color:var(--orange);
+  color:var(--pet);
   font-size:13px
 }
 
@@ -1507,7 +1507,7 @@ main{
 }
 
 #btcStatus{
-  color:var(--orange)
+  color:var(--pet)
 }
 
 @media(max-width:900px){
