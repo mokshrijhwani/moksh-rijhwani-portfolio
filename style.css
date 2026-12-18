@@ -303,3 +303,39 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   html.motion-ready .motion-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
   .project-card:hover,.skill-card:hover{transform:none!important}
 }
+
+
+/* Animated lightning marks on the hero status badge */
+.response{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  padding:12px 20px;
+}
+.response-bolt{
+  display:inline-block;
+  flex:0 0 auto;
+  color:#ff9b72;
+  font-family:var(--body);
+  font-size:27px;
+  font-weight:800;
+  line-height:1;
+  text-shadow:0 0 8px #ff593b88,0 0 19px #ff593b55;
+  transform-origin:50% 55%;
+  animation:bolt-charge 1.8s ease-in-out infinite;
+}
+.response-bolt:last-child{animation-delay:.9s}
+@keyframes bolt-charge{
+  0%,100%{opacity:.78;transform:scale(1) rotate(-8deg);filter:brightness(1)}
+  42%{opacity:1;transform:scale(1.2) rotate(7deg);filter:brightness(1.55)}
+  48%{opacity:.72;transform:scale(1.08) rotate(-3deg);filter:brightness(1.1)}
+  54%{opacity:1;transform:scale(1.24) rotate(5deg);filter:brightness(1.7)}
+}
+@media(max-width:650px){
+  .response{gap:9px;padding:10px 11px}
+  .response-bolt{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  .response-bolt{animation:none!important}
+}
