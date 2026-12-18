@@ -244,3 +244,19 @@ section[id]{scroll-margin-top:104px}
     scroll-behavior:auto!important;
   }
 }
+
+
+/* Make the status of portfolio examples explicit at the point of discovery */
+.project-status{
+  display:inline-flex;
+  align-items:center;
+  margin:2px 0 12px;
+  padding:4px 7px;
+  border:1px solid #68404a;
+  border-radius:3px;
+  color:#f08a8d;
+  background:#211117;
+  font:8px var(--mono);
+  letter-spacing:.65px;
+}
+.project-copy>div{margin-top:2px}
