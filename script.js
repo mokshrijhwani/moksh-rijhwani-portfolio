@@ -1,413 +1,174 @@
-/* =========================================================
-   INITIAL PAGE POSITION
-   ========================================================= */
-
-(function () {
-
-  if (
-    window.location.hash &&
-    window.location.hash !== "#home"
-  ) {
-
-    history.replaceState(
-      null,
-      document.title,
-      window.location.pathname +
-      window.location.search
-    );
-
-  }
-
-  window.scrollTo(0, 0);
-
-})();
-
-
-/* =========================================================
-   LOADER
-   ========================================================= */
-
-const loader =
-  document.getElementById("loader");
-
-const percent =
-  document.getElementById("loaderPercent");
-
-const status =
-  document.getElementById("loaderStatus");
-
-
-window.addEventListener("load", () => {
-
+// Mercedes-inspired personal portfolio interactions
+(() => {
+  const boot = document.getElementById("boot");
+  const fill = document.getElementById("bootFill");
+  const percent = document.getElementById("bootPercent");
+  const status = document.getElementById("bootStatus");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const messages = ["INITIALIZING SYSTEM","LOADING DRIVER PROFILE","CALIBRATING SKILLS","SYNCING PROJECT FILES","SYSTEM READY"];
+  const duration = reduced ? 300 : 2400;
   const start = performance.now();
-
-  const duration = 3300;
-
-  const statuses = [
-    "INITIALIZING",
-    "LOADING PROFILE",
-    "LOADING EXPERIENCE",
-    "LOADING SKILLS",
-    "LOADING PROJECTS",
-    "FINALIZING SYSTEM"
-  ];
-
-
   function tick(now) {
-
-    const progress =
-      Math.min(
-        (now - start) / duration,
-        1
-      );
-
-    const value =
-      Math.round(progress * 100);
-
-
-    if (percent) {
-
-      percent.textContent =
-        String(value).padStart(2, "0") +
-        "%";
-
+    const p = Math.min((now - start) / duration, 1);
+    const value = Math.round(p * 100);
+    if (fill) fill.style.width = value + "%";
+    if (percent) percent.textContent = String(value).padStart(2,"0") + "%";
+    if (status) status.textContent = messages[Math.min(Math.floor(p * messages.length), messages.length - 1)];
+    if (p < 1) requestAnimationFrame(tick);
+    else {
+      document.body.classList.add("site-ready");
+      window.setTimeout(() => boot?.classList.add("done"), 250);
     }
-
-
-    if (status) {
-
-      const index =
-        Math.min(
-          Math.floor(
-            progress * statuses.length
-          ),
-          statuses.length - 1
-        );
-
-      status.textContent =
-        statuses[index];
-
-    }
-
-
-    if (progress < 1) {
-
-      requestAnimationFrame(tick);
-
-    }
-
   }
-
-
   requestAnimationFrame(tick);
 
+  const menu = document.querySelector(".menu");
+  const nav = document.querySelector(".nav");
+  menu?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("open") ?? false;
+    menu.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menu?.setAttribute("aria-expanded","false");
+  }));
 
-  setTimeout(() => {
-
-    history.replaceState(
-      null,
-      document.title,
-      window.location.pathname +
-      window.location.search +
-      "#home"
-    );
-
-
-    window.scrollTo({
-      top:0,
-      left:0,
-      behavior:"instant"
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
     });
+  }, {threshold:0.12});
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-
-
-    loader?.classList.add("done");
-
-    document.body.classList.add(
-      "site-ready"
-    );
-
-  }, duration + 100);
-
-});
-
-
-/* =========================================================
-   MOBILE MENU
-   ========================================================= */
-
-const menu =
-  document.querySelector(".menu");
-
-const nav =
-  document.querySelector("nav");
-
-
-menu?.addEventListener(
-  "click",
-  () => {
-
-    nav?.classList.toggle("open");
-
+  const role = document.getElementById("typedRole");
+  const roles = ["OPERATIONS ANALYST","BUSINESS INTELLIGENCE","PROCESS OPTIMIZATION","AUTOMATION & ANALYTICS"];
+  if (role && !reduced) {
+    let roleIndex = 0, charIndex = roles[0].length, deleting = true;
+    const type = () => {
+      const current = roles[roleIndex];
+      if (deleting) {
+        charIndex--;
+        role.textContent = current.slice(0, Math.max(0,charIndex));
+        if (charIndex <= 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          window.setTimeout(type, 250);
+          return;
+        }
+        window.setTimeout(type, 35);
+      } else {
+        const next = roles[roleIndex];
+        charIndex++;
+        role.textContent = next.slice(0,charIndex);
+        if (charIndex >= next.length) {
+          deleting = true;
+          window.setTimeout(type, 1700);
+          return;
+        }
+        window.setTimeout(type, 65);
+      }
+    };
+    window.setTimeout(type, 1800);
   }
-);
 
-
-document
-  .querySelectorAll("nav a")
-  .forEach(link => {
-
-    link.addEventListener(
-      "click",
-      () => {
-
-        nav?.classList.remove("open");
-
-      }
-    );
-
-  });
-
-
-/* =========================================================
-   HOME NAVIGATION
-   ========================================================= */
-
-document
-  .querySelectorAll('a[href="#home"]')
-  .forEach(link => {
-
-    link.addEventListener(
-      "click",
-      event => {
-
-        event.preventDefault();
-
-        nav?.classList.remove("open");
-
-
-        history.pushState(
-          null,
-          document.title,
-          "#home"
-        );
-
-
-        window.scrollTo({
-          top:0,
-          left:0,
-          behavior:"smooth"
-        });
-
-      }
-    );
-
-  });
-
-
-/* =========================================================
-   REVEAL ANIMATION
-   ========================================================= */
-
-const io =
-  new IntersectionObserver(
-    entries => {
-
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add(
-            "show"
-          );
-
-        }
-
-      });
-
+  const projects = {
+    sla: {
+      title:"SLA PERFORMANCE DASHBOARD",
+      summary:"A performance-monitoring dashboard concept designed to make operational service levels and team KPIs easier to review.",
+      objective:"Bring key service indicators into one structured view so performance trends, exceptions and follow-up priorities are easier to identify.",
+      tools:"Power BI, DAX, KPI definitions and structured reporting workflows.",
+      result:"A consolidated reporting approach intended to improve visibility and support data-led operational decisions."
     },
-    {
-      threshold:0.12
+    escalation: {
+      title:"ESCALATION TRACKER SYSTEM",
+      summary:"A structured tracker for monitoring escalations, ownership, status and recurring root causes.",
+      objective:"Create a consistent way to record and follow escalated cases instead of relying on fragmented manual updates.",
+      tools:"Advanced Excel, reporting logic, categorization and root-cause analysis.",
+      result:"Clearer escalation visibility, ownership and follow-through for operational teams."
+    },
+    process: {
+      title:"PROCESS OPTIMIZATION",
+      summary:"Workflow improvement and automation work focused on reducing repetitive steps and improving turnaround time.",
+      objective:"Identify repeatable operational tasks and streamline hand-offs, updates and routine processing.",
+      tools:"Make, Zapier, workflow mapping and process analysis.",
+      result:"More consistent workflows and reduced manual effort. Specific savings depend on the process and deployment."
+    },
+    mis: {
+      title:"OPERATIONAL REPORTING AUTOMATION",
+      summary:"An approach to simplifying recurring MIS reporting and consolidating operational data.",
+      objective:"Reduce repetitive report preparation and make recurring operational information easier to maintain.",
+      tools:"Excel, VBA concepts, SQL fundamentals and structured reporting.",
+      result:"A repeatable reporting workflow designed to improve consistency and free time for analysis."
+    },
+    trading: {
+      title:"QUANTITATIVE TRADING ANALYTICS",
+      summary:"A rule-based market-analysis project using a systematic set of technical conditions.",
+      objective:"Translate a defined trading framework into repeatable signals that can be evaluated and reviewed.",
+      tools:"TradingView, Pine Script v5, EMA, RSI and volume analysis.",
+      result:"A research and testing framework. Historical or illustrative signals are not guarantees of future performance."
     }
-  );
-
-
-document
-  .querySelectorAll(".reveal")
-  .forEach(element => {
-
-    io.observe(element);
-
+  };
+  const modal = document.getElementById("projectModal");
+  const close = modal?.querySelector(".modal-close");
+  let lastTrigger = null;
+  function closeModal() {
+    modal?.classList.remove("open");
+    modal?.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    lastTrigger?.focus();
+  }
+  document.querySelectorAll("[data-project]").forEach(button => {
+    button.addEventListener("click", () => {
+      const data = projects[button.dataset.project];
+      if (!data || !modal) return;
+      lastTrigger = button;
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalSummary").textContent = data.summary;
+      document.getElementById("modalObjective").textContent = data.objective;
+      document.getElementById("modalTools").textContent = data.tools;
+      document.getElementById("modalResult").textContent = data.result;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+      close?.focus();
+    });
+  });
+  close?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal?.classList.contains("open")) closeModal();
   });
 
-
-/* =========================================================
-   BACK TO TOP
-   ========================================================= */
-
-document
-  .querySelectorAll('a[href="#top"]')
-  .forEach(link => {
-
-    link.addEventListener(
-      "click",
-      event => {
-
-        event.preventDefault();
-
-
-        history.pushState(
-          null,
-          document.title,
-          "#home"
-        );
-
-
-        window.scrollTo({
-          top:0,
-          left:0,
-          behavior:"smooth"
-        });
-
-      }
-    );
-
-  });
-
-
-/* =========================================================
-   LOGO ERROR PROTECTION
-   ========================================================= */
-
-document
-  .querySelectorAll(
-    ".skills img, .logo img"
-  )
-  .forEach(img => {
-
-    img.addEventListener(
-      "error",
-      () => {
-
-        img.style.display = "none";
-
-
-        const fallback =
-          document.createElement("span");
-
-
-        fallback.className =
-          "logoFallback";
-
-
-        fallback.textContent =
-          img.alt || "LOGO";
-
-
-        img.parentElement
-          ?.appendChild(fallback);
-
-      }
-    );
-
-  });
-
-/* =========================================================
-   TRADINGVIEW BTCUSDT ADVANCED CHART
-   ========================================================= */
-
-(function () {
-  const container = document.getElementById("tradingview_btc");
-  if (!container) return;
-
-  const script = document.createElement("script");
-  script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-  script.type = "text/javascript";
-  script.async = true;
-  script.innerHTML = JSON.stringify({
-    autosize: true,
-    symbol: "BINANCE:BTCUSDT",
-    interval: "5",
-    timezone: "exchange",
-    theme: "dark",
-    style: "3",
-    locale: "en",
-    allow_symbol_change: false,
-    hide_top_toolbar: true,
-    hide_side_toolbar: true,
-    hide_legend: false,
-    hide_volume: true,
-    withdateranges: true,
-    save_image: false,
-    calendar: false,
-    hotlist: false,
-    details: false,
-    studies: [],
-    support_host: "https://www.tradingview.com"
-  });
-  container.appendChild(script);
-})();
-
-
-/* =========================================================
-   CONTACT FORM — EMAIL SUBMISSION
-   ========================================================= */
-
-(function () {
   const form = document.getElementById("contactForm");
-  if (!form) return;
-
-  form.addEventListener("submit", async event => {
+  form?.addEventListener("submit", async event => {
     event.preventDefault();
-
     const button = form.querySelector('button[type="submit"]');
-    const originalText = button?.textContent.trim();
-
-    if (button) {
-      button.disabled = true;
-      button.textContent = "SENDING...";
-    }
-
+    const formStatus = document.getElementById("formStatus");
+    const original = button?.innerHTML;
+    if (button) { button.disabled = true; button.textContent = "TRANSMITTING..."; }
+    if (formStatus) formStatus.textContent = "";
     try {
-      const payload = Object.fromEntries(new FormData(form).entries());
-
       const response = await fetch(form.action, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))
       });
-
       const result = await response.json();
-
-      if (!response.ok || result.success === false) {
-        throw new Error("Submission failed");
-      }
-
+      if (!response.ok || result.success === false) throw new Error("Message could not be sent");
       form.reset();
-
-      if (button) {
-        button.textContent = "MESSAGE SENT ✓";
-      }
-
-      setTimeout(() => {
-        if (button) {
-          button.disabled = false;
-          button.textContent = originalText || "SEND MESSAGE →";
-        }
-      }, 3500);
-
+      if (formStatus) formStatus.textContent = "MESSAGE SENT — THANK YOU.";
+      if (button) button.textContent = "TRANSMISSION COMPLETE ✓";
     } catch (error) {
-      if (button) {
-        button.disabled = false;
-        button.textContent = "TRY AGAIN →";
-      }
-      console.error("Contact form submission failed:", error);
+      if (formStatus) formStatus.textContent = "TRANSMISSION FAILED. PLEASE EMAIL DIRECTLY.";
+      if (button) button.textContent = "TRY AGAIN ↗";
+      console.error(error);
+    } finally {
+      window.setTimeout(() => {
+        if (button) { button.disabled = false; button.innerHTML = original || "SEND TRANSMISSION"; }
+      }, 3200);
     }
   });
 })();
