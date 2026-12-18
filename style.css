@@ -448,3 +448,6 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   .hero::before{animation:none!important;background-position:50% 0;opacity:.8}
   .hero-scan-line::after{animation:none!important;background-position:50% 0;opacity:.8}
 }
+
+/* Position the matching scan line above the hero name */
+.hero-scan-line-top{margin:0 0 18px}
