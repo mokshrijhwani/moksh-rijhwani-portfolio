@@ -7,7 +7,7 @@
   --bg:#04080b;
   --panel:#071016;
   --line:#29353b;
-  --orange:#ff6a00;
+  --orange:#00d2be;
   --text:#f4f5f5;
   --muted:#8c979c
 }
@@ -1842,3 +1842,19 @@ footer .footer-brand{font:900 24px "Barlow Condensed"}footer p{color:#87969a;fon
 .trading-copy span{display:inline-block;margin-top:12px;padding:8px 10px;border:1px solid #2d4d4b;color:var(--pet);font:700 9px "Barlow Condensed";letter-spacing:1px}
 .tradingview-widget-container{min-width:0;overflow:hidden;border:1px solid #2a4046;background:#05090b}
 @media(max-width:680px){.impact-strip{grid-template-columns:repeat(2,1fr);padding:0 13px 15px}.trading-panel{grid-template-columns:1fr;padding:0 13px 15px}.tradingview-widget-container #tradingview_btc{height:340px!important}}
+
+
+/* Final visual QA: consistent PETRONAS accent, balanced hero stats and quick contact */
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,145px));justify-content:center;gap:9px}
+.hero-stats article{width:auto;min-width:0}
+.quick-contact{position:fixed;right:24px;bottom:24px;z-index:95;width:54px;height:54px;display:grid;place-items:center;border:1px solid #65f2e3;border-radius:50%;background:var(--pet);color:#031012;text-decoration:none;font:800 23px Inter,sans-serif;box-shadow:0 5px 28px #00d2be55;transition:transform .2s,box-shadow .2s}
+.quick-contact:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 35px #00d2be88}
+.quick-contact:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:680px){
+  .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
+  .hero-stats article{min-height:88px;padding:7px 3px;gap:5px}
+  .hero-stats b{font-size:24px}
+  .hero-stats b span{font-size:14px}
+  .hero-stats small{font-size:7px;line-height:1.25;text-align:center;letter-spacing:.3px}
+  .quick-contact{right:15px;bottom:15px;width:48px;height:48px}
+}
