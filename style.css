@@ -333,3 +333,42 @@ body{background:#080d17}body:before{opacity:.09;background-size:4px 4px}
 @media(max-width:1000px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{width:calc(100% - 48px)}}
 @media(max-width:720px){.topbar{width:calc(100% - 24px);justify-content:space-between}.topbar .nav{top:56px;border-radius:7px}.hero{min-height:790px;padding:125px 16px 78px}.hero-status{flex-wrap:wrap}.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-telemetry{grid-template-columns:repeat(2,1fr);row-gap:12px}.hero-telemetry>div:nth-child(2){border:0}.section{width:calc(100% - 30px);padding:52px 0}.skill-grid,.project-grid{grid-template-columns:1fr}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-grid{grid-template-columns:1fr}.profile-photo{height:330px}.trading-panel{grid-template-columns:1fr}}
 @media(max-width:390px){.hero h1{font-size:43px}.hero-telemetry{padding:10px 4px}.hero-telemetry b{font-size:7px}}
+
+/* Pass 2 — match the reference's section architecture and card density */
+.section-kicker{width:max-content;max-width:100%;margin:0 auto 18px;padding:7px 13px;border:1px solid rgba(0,210,190,.22);border-radius:5px;background:rgba(5,14,22,.7)}
+.section-heading{margin:0 auto 36px}
+.profile-section>.section-kicker{margin-bottom:20px}
+.profile-grid{align-items:stretch}
+.profile-card{padding:16px;background:linear-gradient(145deg,#121d2d,#090f19);box-shadow:0 18px 50px #0005}
+.profile-photo{height:390px;border:1px solid rgba(0,210,190,.15);overflow:hidden}
+.profile-photo img{filter:saturate(.82) contrast(1.04)}
+.profile-copy{padding:26px;border:1px solid var(--line);border-radius:7px;background:#080e18}
+.profile-copy .eyebrow{margin-top:0}
+.profile-highlights>div{padding:15px 10px;background:#0c1724;border:1px solid var(--line);border-radius:5px}
+.career-list article{padding:20px 16px;background:rgba(8,15,25,.55)}
+.skill-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.skill-panel{position:relative;overflow:hidden;min-height:255px;padding:19px;background:linear-gradient(145deg,#0d1624,#070c14);box-shadow:0 12px 30px #0003}
+.skill-panel:after{content:"";position:absolute;top:0;right:0;width:90px;height:90px;background:radial-gradient(circle at top right,var(--pet-soft),transparent 70%);pointer-events:none}
+.skill-panel:nth-child(1){border-top:2px solid #00d2be}
+.skill-panel:nth-child(2){border-top:2px solid #397de8}
+.skill-panel:nth-child(3){border-top:2px solid #2fb879}
+.skill-panel:nth-child(4){border-top:2px solid #d6a52b}
+.skill-panel:nth-child(5){border-top:2px solid #a16be8}
+.skill-panel:nth-child(6){border-top:2px solid #16a6c6}
+.skill-description{min-height:38px;color:#8f9eb0;font-size:10px;line-height:1.65}
+.skill-items{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.skill-items span{display:inline-flex;align-items:center;min-height:27px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:#080e18;color:#d0d9e4;font-size:8px;letter-spacing:.3px}
+.skill-items span img{width:13px;height:13px;margin-right:6px}
+.skill-items span small{margin-left:5px;color:var(--pet);font-size:7px}
+.skill-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:#718298;font-size:7px;letter-spacing:.8px}
+.score-grid article{position:relative;overflow:hidden;background:linear-gradient(145deg,#101b2b,#080e18)}
+.score-grid article>span{color:#91a1b5;font-size:8px;letter-spacing:1px}
+.score-grid article>b{color:#f2f6fa}
+.project-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#111c2c,#080e18);box-shadow:0 14px 35px #0004}
+.project-art{position:relative;overflow:hidden;border:1px solid rgba(0,210,190,.13)}
+.project-art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,rgba(0,210,190,.08)),repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.035) 24px)}
+.project-card:hover .project-art{border-color:rgba(0,210,190,.45)}
+.contact-copy{padding:25px;border:1px solid var(--line);border-radius:7px;background:linear-gradient(145deg,#0e1928,#080e18)}
+.contact-side form{border:1px solid var(--line);box-shadow:0 16px 40px #0004}
+@media(max-width:900px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-photo{height:330px}}
+@media(max-width:600px){.skill-grid{grid-template-columns:1fr}.skill-panel{min-height:0}.profile-copy{padding:19px}.profile-highlights{gap:8px}}
