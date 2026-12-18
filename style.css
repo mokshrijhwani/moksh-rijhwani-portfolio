@@ -232,3 +232,15 @@ section[id]{scroll-margin-top:104px}
 .education-panel p{margin:0;color:#aeb6c5;font-size:11px}
 .education-panel>span{color:#7f899b;font:8px var(--mono);letter-spacing:.7px}
 @media(max-width:650px){.education-panel{grid-template-columns:42px minmax(0,1fr);gap:13px;padding:18px 15px}.education-mark{width:40px;height:40px}.education-panel h3{font-size:14px}.education-panel p{font-size:10px}.education-panel>span{grid-column:2}}
+
+
+/* Respect operating-system motion preferences across CSS transitions, animations and scrolling */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
