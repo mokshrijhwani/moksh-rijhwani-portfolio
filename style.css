@@ -372,3 +372,22 @@ body{background:#080d17}body:before{opacity:.09;background-size:4px 4px}
 .contact-side form{border:1px solid var(--line);box-shadow:0 16px 40px #0004}
 @media(max-width:900px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-photo{height:330px}}
 @media(max-width:600px){.skill-grid{grid-template-columns:1fr}.skill-panel{min-height:0}.profile-copy{padding:19px}.profile-highlights{gap:8px}}
+
+
+/* Reference pass — integrated results module inside Specs */
+.performance-block{position:relative;margin:54px 0 0;padding:38px 0 0;border-top:1px solid var(--line)}
+.performance-block:before{content:"";position:absolute;top:-1px;left:0;width:90px;height:2px;background:var(--pet)}
+.performance-block .section-kicker{margin-bottom:18px}
+.performance-block .section-heading{margin:0 auto 25px}
+.performance-block .score-grid{margin-top:0}
+.performance-block .impact-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.performance-block .impact-strip>div{min-width:0}
+.topbar .nav a{position:relative;transition:color .2s ease}
+.topbar .nav a.active,.topbar .nav a:hover{color:var(--pet)}
+.topbar .nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--pet)}
+section[id]{scroll-margin-top:100px}
+@media(max-width:720px){
+ .performance-block{margin-top:38px;padding-top:28px}
+ .performance-block .impact-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topbar .nav a.active:after{display:none}
+}
