@@ -144,3 +144,34 @@ body>footer{min-height:76px}
 .form-panel #form-status{margin:0;min-height:20px;color:#39d88c}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr}.contact-side{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}}
 @media(max-width:650px){.contact-side{grid-template-columns:1fr}.form-panel,.contact-info,.resume-panel{padding:21px}.form-panel textarea{min-height:130px}}
+
+
+/* Skills console: stronger dashboard hierarchy without fabricated proficiency scores */
+.skill-grid{counter-reset:capability;gap:18px}
+.skill-card{counter-increment:capability;position:relative;overflow:hidden;min-height:286px;padding:24px 22px 18px;background:linear-gradient(145deg,#0d111c 0%,#080a10 72%)}
+.skill-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--tone);opacity:.85}
+.skill-card:after{content:"CAPABILITY / 0" counter(capability);position:absolute;right:20px;top:30px;color:#6f788b;font:8px var(--mono);letter-spacing:.7px}
+.skill-head{padding-bottom:17px;margin-bottom:18px;border-bottom:1px solid #252c3b}
+.skill-head>span{width:46px;height:46px;border:1px solid color-mix(in srgb,var(--tone),transparent 55%);background:color-mix(in srgb,var(--tone),transparent 91%)}
+.skill-head h3{font-size:16px;letter-spacing:.1px}
+.skill-head small{display:block;margin-top:4px;letter-spacing:.6px}
+.skill{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid #1d2431}
+.skill:last-of-type{border-bottom:0}
+.skill>div{display:contents}
+.skill>div b{font-size:12px;font-weight:550}
+.skill>div small{flex:0 0 auto;padding:4px 7px;border:1px solid color-mix(in srgb,var(--tone),transparent 65%);border-radius:4px;background:color-mix(in srgb,var(--tone),transparent 93%);font:8px var(--mono);letter-spacing:.3px}
+.skill-card footer{margin-top:17px;padding-top:13px;font-size:8px;letter-spacing:.55px}
+.skill-card footer span{font-size:8px;letter-spacing:2px}
+.impact-panel{position:relative;margin-top:50px;padding:30px 34px 22px;border-color:#69313a;background:radial-gradient(ellipse at 50% -10%,#35161e 0,transparent 68%),linear-gradient(145deg,#0d1018,#080a10)}
+.impact-heading{justify-content:center;text-align:center;align-items:center;margin-bottom:24px}
+.impact-heading>span{display:none}
+.impact-heading small{display:block;letter-spacing:1.3px}
+.impact-heading h3{font-size:25px;letter-spacing:.8px}
+.impact-grid{gap:0}
+.impact-grid article{position:relative;padding:17px 12px}
+.impact-grid strong{font-size:clamp(30px,3.5vw,44px);font-weight:750;letter-spacing:-1.5px}
+.impact-grid b{font-size:9px;letter-spacing:.55px}
+.impact-grid small{font-size:10px;line-height:1.6}
+.impact-note{max-width:760px;margin:17px auto 0;padding-top:14px;border-top:1px solid #272d3a;font-size:8px;line-height:1.7}
+@media(max-width:950px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.skill-grid{grid-template-columns:1fr;gap:13px}.skill-card{min-height:0;padding:21px 18px 16px}.skill-card:after{right:16px;top:26px}.skill-head{margin-bottom:13px}.skill{padding:11px 0}.impact-panel{margin-top:32px;padding:23px 14px 18px}.impact-heading h3{font-size:21px}.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-grid article{padding:15px 6px}.impact-grid article:nth-child(2){border-right:0}.impact-grid article:nth-child(3),.impact-grid article:nth-child(4){border-top:1px solid #30303a;padding-top:18px}.impact-grid strong{font-size:32px}.impact-grid b{font-size:8px}}
