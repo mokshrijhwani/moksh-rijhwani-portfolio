@@ -110,3 +110,37 @@ body>footer{min-height:76px}
 .theme-mis .modal-cover{background:linear-gradient(112deg,#432719 0%,#1b1c27 68%,#0b111d 100%)}
 .theme-trading .modal-cover{background:linear-gradient(112deg,#103945 0%,#121f30 68%,#0b111d 100%)}
 @media(max-width:650px){.modal-box{width:calc(100% - 20px);max-height:90vh}.modal-cover{height:190px;padding:20px}.modal-cover-heading{max-width:76%}.modal-cover-heading h2{font-size:27px}.modal-cover-art{right:4%;top:28px;width:135px;height:90px;opacity:.35}.modal-cover>span{right:18px;bottom:17px;font-size:7px}.modal-body{display:flex;flex-direction:column;gap:15px;padding:20px}.modal-body>#modal-tags{order:2;padding:14px}.modal-body>#modal-summary{order:1}.modal-body>.modal-details{order:3;grid-template-columns:1fr}.modal-body>div:last-of-type:not(.modal-tags){order:4}.modal-body>.note{order:5}.modal-close{right:12px;top:12px}}
+
+
+/* Contact / radio section: two-column transmission desk and communication stack */
+.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.form-panel{padding:30px;background:linear-gradient(145deg,#0a0e18,#07090f)}
+.form-panel h3{font-size:23px;margin-bottom:22px}
+.form-panel form{gap:17px}
+.form-panel label{font-size:10px;letter-spacing:.45px;color:#d0d5df}
+.form-panel input,.form-panel textarea{padding:15px 16px;border:1px solid #384257;border-radius:7px;background:#0c1320;font-size:13px;transition:border-color .2s,box-shadow .2s}
+.form-panel input:focus,.form-panel textarea:focus{outline:0;border-color:#e52d32;box-shadow:0 0 0 3px #e52d321c}
+.form-panel textarea{min-height:165px}
+.form-panel button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#d92730;font-size:11px;font-weight:700;letter-spacing:.5px}
+.form-panel button:hover{background:#ef343c;transform:translateY(-1px)}
+.contact-side{display:flex;flex-direction:column;gap:20px}
+.resume-panel{padding:28px;background:linear-gradient(115deg,#311016,#15101a 78%);border-color:#6e2932}
+.resume-panel>small{font:9px var(--mono);letter-spacing:1px;color:#f18a8d}
+.resume-panel h3{font-size:23px;margin:12px 0 8px}
+.resume-panel p{max-width:440px;color:#c2c4ce;line-height:1.8;margin:0 0 20px}
+.resume-panel .cv{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:14px 20px;border:1px solid #f24a50;background:#d92730;color:#fff;border-radius:6px;font:700 10px var(--mono);letter-spacing:.4px}
+.resume-panel .cv:hover{background:#ef343c}
+.contact-info{padding:27px;background:#080a10}
+.contact-info h3{font-size:20px;margin:0 0 18px}
+.contact-channel{display:flex!important;align-items:center;gap:15px;margin:0 0 12px!important;padding:14px;border:1px solid #252d3d;border-radius:8px;background:#090d16;color:#fff!important;transition:border-color .2s,transform .2s}
+.contact-channel:hover{border-color:#8d343d;transform:translateX(3px)}
+.contact-channel>span:first-child{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:8px;background:#351319;color:#ff8589;font-size:18px;font-weight:700}
+.contact-channel>span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.contact-channel small,.contact-location small{font:9px var(--mono);color:#929bad;letter-spacing:.7px}
+.contact-channel b{font:600 12px var(--body);overflow-wrap:anywhere}
+.contact-channel>i{margin-left:auto;font-style:normal;color:#f17b7e}
+.contact-location{display:flex;flex-direction:column;gap:7px;margin-top:5px;padding:16px 4px 0;border-top:1px solid #30384a}
+.contact-location b{font:10px var(--mono);color:#c7cbd5}
+.form-panel #form-status{margin:0;min-height:20px;color:#39d88c}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}.contact-side{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}}
+@media(max-width:650px){.contact-side{grid-template-columns:1fr}.form-panel,.contact-info,.resume-panel{padding:21px}.form-panel textarea{min-height:130px}}
