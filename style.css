@@ -260,3 +260,24 @@ section[id]{scroll-margin-top:104px}
   letter-spacing:.65px;
 }
 .project-copy>div{margin-top:2px}
+
+
+/* Narrow-screen resilience: keep hero instrumentation and section headers inside the viewport */
+@media(max-width:650px){
+  .response{max-width:100%;padding:11px 12px;font-size:9px;line-height:1.7;overflow-wrap:anywhere}
+  .pills{width:100%;max-width:100%;flex-wrap:wrap;justify-content:center;row-gap:8px}
+  .pills span{white-space:normal}
+  .hero h1{max-width:100%;font-size:clamp(46px,12vw,78px);letter-spacing:-2.5px;overflow-wrap:anywhere}
+  .hero-tag{max-width:100%;line-height:1.8;overflow-wrap:anywhere}
+  .telemetry-head{gap:8px;flex-wrap:wrap;line-height:1.7}
+  .section-label{flex-wrap:wrap;row-gap:5px}
+  .section-label span{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .hero{padding-left:13px;padding-right:13px}
+  .hero-stats small{font-size:6px;letter-spacing:-.2px}
+  .hero-stats strong{font-size:25px}
+  .telemetry-grid b{font-size:10px;overflow-wrap:anywhere}
+  .section{width:calc(100% - 28px)}
+  .section>h2{font-size:31px}
+}
