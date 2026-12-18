@@ -1824,3 +1824,21 @@ footer .footer-brand{font:900 24px "Barlow Condensed"}footer p{color:#87969a;fon
 @media(max-width:680px){.topbar{top:8px!important;height:46px!important;width:calc(100% - 18px);justify-content:space-between}.topbar .menu{display:block;order:3;background:none;border:0;color:#fff;font-size:20px}.resume-link{margin-left:auto}.topbar .nav{display:none;position:absolute;top:52px;left:0;right:0;padding:12px;background:#071014;border:1px solid #2b4147;flex-direction:column;align-items:stretch;gap:0}.topbar .nav.open{display:flex}.topbar .nav a{padding:12px;border-bottom:1px solid #1d3035;font-size:10px}.hero{min-height:650px;height:92vh}.hero-topline,.hero-bottomline{left:17px;right:17px;font-size:7px}.hero-content{padding-top:90px}.hero-stats{gap:5px}.hero-stats article{width:31%;padding:8px 4px;gap:5px;flex-direction:column}.hero-stats b{font-size:25px}.hero-stats small{text-align:center;font-size:7px}.section{width:calc(100% - 18px);margin:14px auto}.section-kicker{padding:10px;font-size:9px}.section-kicker small{font-size:7px}.profile-grid{grid-template-columns:1fr;padding:13px}.profile-card{max-width:360px;width:100%;margin:auto}.profile-photo{height:240px}.profile-copy{padding:10px 2px}.profile-copy h2{font-size:34px}.career-list{padding:4px 13px 15px}.career-list article{grid-template-columns:26px 1fr;gap:8px}.career-list article>span{grid-column:2;text-align:left}.career-list h3{font-size:10px}.career-list h3 small{display:block;margin:3px 0}.section-heading{padding:18px 14px 13px;display:block}.section-heading>p{margin-top:10px}.skill-grid{grid-template-columns:1fr;padding:0 13px 15px}.score-grid{padding:0 13px 13px;gap:7px}.score-grid article{padding:10px}.score-grid article>b{font-size:31px}.score-note{margin:0 13px 15px;display:grid;gap:6px}.score-note small{margin:0}.project-grid{grid-template-columns:repeat(2,1fr);padding:0 13px 15px;gap:7px}.project-art{height:100px}.project-card{padding:8px}.project-card h3{font-size:10px}.contact-grid{grid-template-columns:1fr;padding:15px;gap:15px}.contact-copy{padding:8px 0}.contact-copy h2{font-size:48px}.boot-top{left:13px;right:13px;font-size:7px}.boot-bottom{gap:10px;font-size:7px}.modal-columns{grid-template-columns:1fr}.to-top{right:12px;bottom:15px}}
 @media(max-width:390px){.project-grid{grid-template-columns:1fr}.hero h1{font-size:52px}.hero-bottomline span:first-child{max-width:58%}.profile-highlights{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* Original portfolio visual assets and quantitative section */
+.skill-items span{justify-content:flex-start}
+.skill-items img{width:17px;height:17px;object-fit:contain;flex:none}
+.project-art img{position:absolute;top:12px;right:12px;width:25px;height:25px;object-fit:contain;opacity:.85}
+.project-art b{margin-top:5px}
+.impact-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 26px 24px}
+.impact-strip>div{padding:12px;border:1px solid #2a4147;background:#071014;display:flex;flex-direction:column;gap:5px}
+.impact-strip b{color:var(--pet);font:800 27px "Barlow Condensed"}
+.impact-strip span{color:#849499;font:600 8px "Barlow Condensed";letter-spacing:1px}
+.trading-panel{display:grid;grid-template-columns:250px 1fr;gap:12px;padding:0 26px 25px}
+.trading-copy{padding:16px;border:1px solid #2b4147;background:#071014}
+.trading-copy>b{color:var(--pet);font:700 13px "Barlow Condensed";letter-spacing:1px}
+.trading-copy p{color:#91a0a4;font-size:10px;line-height:1.8}
+.trading-copy span{display:inline-block;margin-top:12px;padding:8px 10px;border:1px solid #2d4d4b;color:var(--pet);font:700 9px "Barlow Condensed";letter-spacing:1px}
+.tradingview-widget-container{min-width:0;overflow:hidden;border:1px solid #2a4046;background:#05090b}
+@media(max-width:680px){.impact-strip{grid-template-columns:repeat(2,1fr);padding:0 13px 15px}.trading-panel{grid-template-columns:1fr;padding:0 13px 15px}.tradingview-widget-container #tradingview_btc{height:340px!important}}
