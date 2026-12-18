@@ -25,6 +25,32 @@ function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hi
 $$("[data-case]").forEach(button=>button.addEventListener("click",()=>{const data=cases[button.dataset.case];if(!data)return;lastTrigger=button;$("#modal-number").textContent=String(button.dataset.case==="sla"?1:button.dataset.case==="escalation"?2:button.dataset.case==="process"?3:button.dataset.case==="mis"?4:5).padStart(2,"0");modal.className="modal open theme-"+button.dataset.case;$("#modal-category").textContent=data.category;$("#modal-title").textContent=data.title;$("#modal-summary").textContent=data.summary;$("#modal-challenge").textContent=data.challenge;$("#modal-approach").textContent=data.approach;$("#modal-outcome").textContent=data.outcome;$("#modal-tags").replaceChildren(...data.tags.map(tag=>{const span=document.createElement("span");span.textContent=tag;return span}));modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";close.focus()}));
 close?.addEventListener("click",closeModal);$("[data-close]",modal)?.addEventListener("click",closeModal);
 document.addEventListener("keydown",event=>{if(!modal?.classList.contains("open"))return;if(event.key==="Escape"){closeModal();return}if(event.key==="Tab"){const focusable=$("button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])",panel).filter(el=>el.getClientRects().length>0);const first=focusable[0],last=focusable[focusable.length-1];if(!first){event.preventDefault();return}if(event.shiftKey&&(document.activeElement===first||!panel.contains(document.activeElement))){event.preventDefault();last.focus()}else if(!event.shiftKey&&(document.activeElement===last||!panel.contains(document.activeElement))){event.preventDefault();first.focus()}}});
+
+/* Motion system: progressive enhancement, scroll reveals and reduced-motion support */
+const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
+if(!motionQuery.matches){
+  document.documentElement.classList.add("motion-ready");
+  const revealTargets=[".section-label",".section>h2",".section-intro",".profile-grid",".career",".education-panel",".skill-card",".impact-panel",".project-card",".contact-side>.panel",".form-panel"];
+  const revealNodes=revealTargets.flatMap(selector=>$(selector));
+  revealNodes.forEach((node,index)=>{
+    node.classList.add("motion-reveal");
+    if(node.matches(".skill-card,.project-card"))node.style.setProperty("--reveal-delay",String((index%3)*85)+"ms");
+  });
+  if("IntersectionObserver"in window){
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}
+      });
+    },{threshold:.12,rootMargin:"0px 0px -45px 0px"});
+    revealNodes.forEach(node=>revealObserver.observe(node));
+  }else{revealNodes.forEach(node=>node.classList.add("is-visible"))}
+  const heroNodes=[".response",".pills",".hero h1",".roleline",".hero-tag",".hero-desc",".hero-stats",".telemetry",".scroll-cue"];
+  heroNodes.forEach((selector,index)=>{
+    const node=$(selector);
+    if(node){node.classList.add("hero-enter");node.style.setProperty("--hero-delay",String(index*90)+"ms")}
+  });
+}else{document.documentElement.classList.remove("motion-ready")}
+
 const form=$("#contact-form");
 form?.addEventListener("submit",async event=>{event.preventDefault();if(!form.reportValidity())return;const button=$("button[type=submit]",form),status=$("#form-status"),original=button.innerHTML;button.disabled=true;button.textContent="SENDING…";status.textContent="";
 try{const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{throw new Error("The contact service returned an unreadable response.")}const rejected=data.success===false||data.success==="false"||data.success===0;if(!response.ok||rejected)throw new Error(data.message||"Message delivery could not be confirmed.");form.reset();status.textContent="Thank you. Your message has been sent.";button.textContent="MESSAGE SENT ✓"}catch(error){status.textContent="We couldn't confirm delivery. Please email mokshrijhwani@gmail.com directly.";button.textContent="PLEASE TRY AGAIN ↗";console.error("Portfolio contact form:",error)}finally{setTimeout(()=>{button.disabled=false;button.innerHTML=original},4000)}});
