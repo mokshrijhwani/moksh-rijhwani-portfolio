@@ -96,6 +96,8 @@
   const projects = {
     sla: {
       title:"SLA PERFORMANCE DASHBOARD",
+      category:"BUSINESS INTELLIGENCE / PERFORMANCE",
+      tags:["POWER BI","DAX","KPI REPORTING"],
       summary:"A performance-monitoring dashboard concept designed to make operational service levels and team KPIs easier to review.",
       objective:"Bring key service indicators into one structured view so performance trends, exceptions and follow-up priorities are easier to identify.",
       tools:"Power BI, DAX, KPI definitions and structured reporting workflows.",
@@ -103,6 +105,8 @@
     },
     escalation: {
       title:"ESCALATION TRACKER SYSTEM",
+      category:"OPERATIONS / CASE MANAGEMENT",
+      tags:["ADVANCED EXCEL","TRACKING","ROOT CAUSE"],
       summary:"A structured tracker for monitoring escalations, ownership, status and recurring root causes.",
       objective:"Create a consistent way to record and follow escalated cases instead of relying on fragmented manual updates.",
       tools:"Advanced Excel, reporting logic, categorization and root-cause analysis.",
@@ -110,6 +114,8 @@
     },
     process: {
       title:"PROCESS OPTIMIZATION",
+      category:"WORKFLOW / AUTOMATION",
+      tags:["MAKE","ZAPIER","PROCESS MAPPING"],
       summary:"Workflow improvement and automation work focused on reducing repetitive steps and improving turnaround time.",
       objective:"Identify repeatable operational tasks and streamline hand-offs, updates and routine processing.",
       tools:"Make, Zapier, workflow mapping and process analysis.",
@@ -117,6 +123,8 @@
     },
     mis: {
       title:"OPERATIONAL REPORTING AUTOMATION",
+      category:"DATA / REPORTING SYSTEMS",
+      tags:["EXCEL","VBA CONCEPTS","SQL FUNDAMENTALS"],
       summary:"An approach to simplifying recurring MIS reporting and consolidating operational data.",
       objective:"Reduce repetitive report preparation and make recurring operational information easier to maintain.",
       tools:"Excel, VBA concepts, SQL fundamentals and structured reporting.",
@@ -124,6 +132,8 @@
     },
     trading: {
       title:"QUANTITATIVE TRADING ANALYTICS",
+      category:"PERSONAL RESEARCH / MARKET SYSTEMS",
+      tags:["TRADINGVIEW","PINE SCRIPT V5","EMA / RSI / VOLUME"],
       summary:"A rule-based market-analysis project using a systematic set of technical conditions.",
       objective:"Translate a defined trading framework into repeatable signals that can be evaluated and reviewed.",
       tools:"TradingView, Pine Script v5, EMA, RSI and volume analysis.",
@@ -145,6 +155,14 @@
       if (!data || !modal) return;
       lastTrigger = button;
       document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalType").textContent = data.category;
+      document.getElementById("modalBannerLabel").textContent = "CASE FILE / " + button.dataset.project.toUpperCase();
+      const tagHost = document.getElementById("modalTags");
+      tagHost.replaceChildren(...data.tags.map(tag => {
+        const chip = document.createElement("span");
+        chip.textContent = tag;
+        return chip;
+      }));
       document.getElementById("modalSummary").textContent = data.summary;
       document.getElementById("modalObjective").textContent = data.objective;
       document.getElementById("modalTools").textContent = data.tools;
@@ -158,7 +176,19 @@
   close?.addEventListener("click", closeModal);
   modal?.addEventListener("click", event => { if (event.target === modal) closeModal(); });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && modal?.classList.contains("open")) closeModal();
+    if (!modal?.classList.contains("open")) return;
+    if (event.key === "Escape") closeModal();
+    if (event.key === "Tab") {
+      const focusable = [...modal.querySelectorAll('button,[href],input,textarea,select,[tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
   });
 
 
