@@ -339,3 +339,28 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 @media(prefers-reduced-motion:reduce){
   .response-bolt{animation:none!important}
 }
+
+
+/* ECG response badge, matching the reference's animated pulse-line treatment */
+.response{gap:13px}
+.response-wave{width:34px;height:18px;flex:0 0 34px;overflow:visible;fill:none;stroke:#ff777d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:42;stroke-dashoffset:42;filter:drop-shadow(0 0 4px #ff525c88);animation:ecg-sweep 1.55s ease-in-out infinite}
+.response-wave-right{animation-delay:.78s}
+@keyframes ecg-sweep{0%{stroke-dashoffset:42;opacity:.45}35%,70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-42;opacity:.45}}
+.system-monitor{margin-top:18px;padding-top:14px;border-top:1px solid #252c3d}
+.monitor-heading{display:flex;justify-content:space-between;gap:12px;color:#43d38b;font:9px var(--mono);letter-spacing:.6px}
+.monitor-heading span:last-child{color:#8993a6}
+.monitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.monitor-grid article{min-width:0;padding:12px 13px;border:1px solid #293246;border-radius:7px;background:linear-gradient(145deg,#0d1420,#090c14)}
+.monitor-grid article>small{display:block;color:#8993a6;font:8px var(--mono);letter-spacing:.7px}
+.monitor-grid article>b{display:block;margin-top:5px;color:#f3f5fa;font:600 13px var(--mono);overflow-wrap:anywhere}
+.monitor-grid article>i{display:block;margin-top:4px;color:#7f899b;font:8px/1.55 var(--mono);font-style:normal}
+#memory-metric,#network-metric{color:#43d38b}
+@media(max-width:650px){
+ .response{gap:8px;padding:11px 10px;font-size:9px}
+ .response-wave{width:25px;flex-basis:25px}
+ .monitor-grid{grid-template-columns:1fr;gap:8px}
+ .monitor-grid article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;padding:10px}
+ .monitor-grid article>b{grid-column:2;grid-row:1}
+ .monitor-grid article>i{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.response-wave{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}}
