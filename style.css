@@ -391,3 +391,55 @@ section[id]{scroll-margin-top:100px}
  .performance-block .impact-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
  .topbar .nav a.active:after{display:none}
 }
+
+
+/* Project case files — larger editorial modal and responsive project gallery */
+.project-card{display:flex;flex-direction:column;align-items:stretch;min-height:100%;cursor:pointer;text-align:left}
+.project-card .project-art{flex:0 0 auto}
+.project-card .project-index{display:block;margin:2px 2px 10px;color:#7f91a7;font:700 8px var(--body);letter-spacing:1.1px}
+.project-card h3{margin:16px 4px 5px;min-height:38px}
+.project-card>p{margin:0 4px 13px;color:#8fa0b4;font-size:9px}
+.project-open{display:flex;justify-content:space-between;align-items:center;margin:auto 4px 4px;padding-top:12px;border-top:1px solid var(--line);color:var(--pet);font:700 8px var(--body);letter-spacing:1px}
+.project-card:focus-visible,.modal-close:focus-visible{outline:2px solid var(--pet);outline-offset:4px}
+.project-modal{width:min(820px,100%);max-height:min(88vh,900px);border-color:rgba(0,210,190,.3);background:#080f1a}
+.modal-banner{position:relative;height:190px;overflow:hidden;align-items:flex-end;justify-content:space-between;background:
+ radial-gradient(ellipse at 76% 20%,rgba(0,210,190,.23),transparent 38%),
+ linear-gradient(120deg,#101f31 0%,#09111d 58%,#071018 100%)}
+.modal-banner:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.045) 28px),
+ linear-gradient(90deg,transparent 49.9%,rgba(0,210,190,.13) 50%,transparent 50.2%)}
+.modal-banner span,.modal-banner b,.modal-banner i{position:relative;z-index:1}
+.modal-banner span{font-size:8px}
+.modal-banner b{position:absolute;right:22px;top:14px;color:#eaf4f4;font:800 52px var(--body);letter-spacing:-2px;opacity:.9}
+.modal-banner b span{color:var(--pet);font-size:inherit;letter-spacing:inherit}
+.modal-banner i{margin-left:auto;color:#6e879b;font:700 7px var(--body);font-style:normal;letter-spacing:1.1px}
+.modal-content{padding:30px clamp(20px,4vw,42px) 36px}
+.modal-content h2{max-width:650px;font:800 clamp(28px,4vw,42px)/1.02 var(--body);letter-spacing:.2px}
+.modal-content .eyebrow{color:var(--pet);font-size:8px;letter-spacing:1.2px}
+.modal-content>p:not(.eyebrow){max-width:690px;font-size:12px;line-height:1.85}
+.modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.modal-tags span{padding:7px 9px;border:1px solid rgba(0,210,190,.2);border-radius:3px;background:rgba(0,210,190,.06);color:#c8e5e2;font:700 8px var(--body);letter-spacing:.5px}
+.modal-columns{gap:10px;margin:20px 0}
+.modal-columns>div,.modal-result{padding:18px;background:#0c1725;border-color:var(--line)}
+.modal-columns p,.modal-result p{font-size:11px;line-height:1.8}
+.modal-result{border-left:2px solid var(--pet)}
+.modal-close{top:14px;right:14px;width:38px;height:38px;border-radius:4px;background:#07111b}
+.modal-backdrop{padding:24px}
+@media(max-width:720px){
+ .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .project-card{padding:9px}
+ .project-card .project-art{height:140px}
+ .project-card h3{font-size:12px;min-height:45px}
+ .project-modal{max-height:92dvh}
+ .modal-banner{height:145px;padding:15px}
+ .modal-banner b{right:14px;top:13px;font-size:40px}
+ .modal-content{padding:22px 17px 25px}
+ .modal-columns{grid-template-columns:1fr}
+ .modal-backdrop{padding:10px}
+}
+@media(max-width:420px){
+ .project-grid{grid-template-columns:1fr}
+ .project-card .project-art{height:165px}
+ .project-card h3{min-height:0;font-size:14px}
+ .modal-banner i{max-width:58%;text-align:right;font-size:6px}
+}
