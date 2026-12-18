@@ -26,3 +26,24 @@
 .back-top:after{content:"";position:absolute;width:9px;height:9px;right:-4px;top:-2px;border-radius:50%;background:#39d88c;border:2px solid #080a10}
 .back-top:hover{transform:translateY(-4px);background:#e3343c}
 @media(max-width:650px){.section:before{inset:25px -10px 0;background-size:54px 54px}.back-top{right:15px;bottom:15px;width:46px;height:46px}}
+
+.visual-four{background:radial-gradient(circle at 50% 40%,#4a351d,#15100b 70%)}
+.visual-five{background:radial-gradient(circle at 50% 40%,#1c3b4b,#09131b 70%)}
+.modal-box{padding:0;overflow:auto}
+.modal-cover{height:210px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px 30px;background:linear-gradient(110deg,#391217,#0e1421 72%)}
+.modal-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#080a10b9)}
+.modal-cover>span{position:relative;z-index:1;font:10px var(--mono);letter-spacing:1px;color:#f5a1a4}
+.modal-cover-art{position:absolute;right:9%;top:24px;width:220px;height:135px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:13px;border:1px solid #ffffff38;border-radius:8px;background:#080a1088;transform:perspective(500px) rotateY(-12deg)}
+.modal-cover-art i{height:25px;border:1px solid #ffffff33;background:#ffffff0c}
+.modal-cover-art b{grid-column:1/-1;border-bottom:2px solid #e52d32;background:repeating-linear-gradient(90deg,transparent 0 17px,#e52d3266 18px 20px,transparent 21px 31px)}
+.modal-body{padding:30px 36px 36px}
+.modal-close{z-index:4;right:18px;top:15px;width:36px;height:36px;border:1px solid #ffffff55;border-radius:50%;background:#05070b99;color:white;line-height:1}
+.modal-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.modal-tags span{padding:6px 10px;border:1px solid #78333a;border-radius:20px;background:#301318;color:#f18a8d;font:9px var(--mono)}
+.modal-box>div:not(.modal-cover):not(.modal-body){padding:0 36px}
+.modal-body>.modal-details{padding-top:18px}
+.theme-escalation .modal-cover{background:linear-gradient(110deg,#392b0c,#0e1421 72%)}
+.theme-process .modal-cover{background:linear-gradient(110deg,#29133c,#0e1421 72%)}
+.theme-mis .modal-cover{background:linear-gradient(110deg,#422a16,#0e1421 72%)}
+.theme-trading .modal-cover{background:linear-gradient(110deg,#0b3541,#0e1421 72%)}
+@media(max-width:650px){.modal-cover{height:160px;padding:18px}.modal-cover-art{right:7%;width:145px;height:100px}.modal-body{padding:24px 20px}.modal-box>div:not(.modal-cover):not(.modal-body){padding:0 20px}}
