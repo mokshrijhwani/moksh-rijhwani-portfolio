@@ -22,6 +22,28 @@
   }
   requestAnimationFrame(tick);
 
+
+  // Thin scroll progress indicator keeps long-page orientation visible.
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden","true");
+  const progressFill = document.createElement("span");
+  progress.appendChild(progressFill);
+  document.body.appendChild(progress);
+  let progressFrame = 0;
+  const updateProgress = () => {
+    if (progressFrame) return;
+    progressFrame = window.requestAnimationFrame(() => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      progressFill.style.width = (ratio * 100).toFixed(2) + "%";
+      progressFrame = 0;
+    });
+  };
+  window.addEventListener("scroll", updateProgress, {passive:true});
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
   const menu = document.querySelector(".menu");
   const nav = document.querySelector(".nav");
   menu?.addEventListener("click", () => {
