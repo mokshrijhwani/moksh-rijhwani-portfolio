@@ -43,6 +43,25 @@
   }, {threshold:0.12});
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
+
+  // Keep the floating reference-style navigation synchronized with the visible section.
+  const navLinks = [...document.querySelectorAll(".nav a[href^='#']")];
+  const navSections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  if (navSections.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === "#" + entry.target.id;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current","location");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, {rootMargin:"-28% 0px -62% 0px",threshold:0});
+    navSections.forEach(section => navObserver.observe(section));
+  }
+
   const role = document.getElementById("typedRole");
   const roles = ["OPERATIONS ANALYST","BUSINESS INTELLIGENCE","PROCESS OPTIMIZATION","AUTOMATION & ANALYTICS"];
   if (role && !reduced) {
