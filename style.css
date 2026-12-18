@@ -211,3 +211,14 @@ body>footer{min-height:76px}
 .career article>i{font-size:9px;padding-top:4px;color:#737d90}
 @media(max-width:800px){.profile-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:18px}.portrait{height:500px}.bio{padding:23px 21px}.trait-grid .panel{padding:14px 12px}.career{padding:23px 22px}}
 @media(max-width:650px){.profile-grid{grid-template-columns:1fr;gap:16px}.portrait{height:min(112vw,440px);max-height:440px}.profile-content{gap:12px}.bio{padding:22px 19px}.bio p{font-size:12px}.trait-grid{gap:8px}.trait-grid .panel{min-height:80px}.career{margin-top:34px;padding:20px 17px 12px}.career-head{align-items:flex-start;gap:10px}.career-head span{font-size:8px}.career article{grid-template-columns:1fr 25px;gap:6px;padding:18px 0 19px 22px}.career article:before{left:5px;top:0;bottom:0}.career article:after{left:0;top:24px;width:9px;height:9px}.career time{grid-column:1;font-size:8px;padding:0 0 4px}.career article>div{grid-column:1;padding:0}.career h4{font-size:15px}.career article b{font-size:9px}.career article p{font-size:10px}.career article>i{grid-column:2;grid-row:1 / span 2}}
+
+
+/* Accessibility and navigation finish: visible keyboard paths, active dock state and skip link */
+.skip-link{position:fixed;z-index:200;top:10px;left:12px;transform:translateY(-160%);padding:11px 15px;border:1px solid #f17b7e;border-radius:6px;background:#0b0e17;color:#fff;font:10px var(--mono);letter-spacing:.6px;transition:transform .18s}
+.skip-link:focus{transform:translateY(0)}
+.dock nav a{position:relative;transition:color .18s}
+.dock nav a.active{color:#fff}
+.dock nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--red);box-shadow:0 0 10px #e52d3270}
+:where(a,button,input,textarea):focus-visible{outline:2px solid #ff7378;outline-offset:4px}
+section[id]{scroll-margin-top:104px}
+@media(max-width:650px){.dock nav a.active:after{left:12px;right:auto;bottom:7px;width:18px}.skip-link{font-size:9px}}
