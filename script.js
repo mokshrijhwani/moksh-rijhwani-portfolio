@@ -142,6 +142,38 @@
     if (event.key === "Escape" && modal?.classList.contains("open")) closeModal();
   });
 
+
+  // TradingView market chart — restore the original BTCUSDT research panel.
+  const chart = document.getElementById("tradingview_btc");
+  if (chart) {
+    const widget = document.createElement("script");
+    widget.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    widget.type = "text/javascript";
+    widget.async = true;
+    widget.innerHTML = JSON.stringify({
+      autosize: true,
+      symbol: "BINANCE:BTCUSDT",
+      interval: "60",
+      timezone: "exchange",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      allow_symbol_change: false,
+      hide_top_toolbar: true,
+      hide_side_toolbar: true,
+      hide_legend: false,
+      hide_volume: true,
+      withdateranges: true,
+      save_image: false,
+      calendar: false,
+      details: false,
+      hotlist: false,
+      studies: [],
+      support_host: "https://www.tradingview.com"
+    });
+    chart.appendChild(widget);
+  }
+
   const form = document.getElementById("contactForm");
   form?.addEventListener("submit", async event => {
     event.preventDefault();
