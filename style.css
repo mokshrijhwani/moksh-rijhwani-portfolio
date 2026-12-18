@@ -222,3 +222,13 @@ body>footer{min-height:76px}
 :where(a,button,input,textarea):focus-visible{outline:2px solid #ff7378;outline-offset:4px}
 section[id]{scroll-margin-top:104px}
 @media(max-width:650px){.dock nav a.active:after{left:12px;right:auto;bottom:7px;width:18px}.skip-link{font-size:9px}}
+
+
+/* Academic credential: concise dossier entry, visually tied to career timeline */
+.education-panel{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:18px;margin-top:16px;padding:22px 26px;border-radius:9px;background:linear-gradient(110deg,#0d121e,#080a10 72%);border-color:#30394b}
+.education-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #8c343d;border-radius:8px;background:#281218;color:#ff898d;font:700 13px var(--mono)}
+.education-panel small{color:#f17b7e;font:9px var(--mono);letter-spacing:1px}
+.education-panel h3{margin:5px 0 3px;font-size:16px;line-height:1.45}
+.education-panel p{margin:0;color:#aeb6c5;font-size:11px}
+.education-panel>span{color:#7f899b;font:8px var(--mono);letter-spacing:.7px}
+@media(max-width:650px){.education-panel{grid-template-columns:42px minmax(0,1fr);gap:13px;padding:18px 15px}.education-mark{width:40px;height:40px}.education-panel h3{font-size:14px}.education-panel p{font-size:10px}.education-panel>span{grid-column:2}}
