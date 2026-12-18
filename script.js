@@ -1,8 +1,8 @@
 (()=>{"use strict";
 const $=(s,root=document)=>root.querySelector(s),$$=(s,root=document)=>[...root.querySelectorAll(s)];
-const nav=$(".dock nav"),menu=null;
+const nav=$(".dock nav"),menu=$(".nav-toggle");
 menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
-$$(".dock nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false")}));
+$$(".dock nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open navigation")}));
 $("#year").textContent=new Date().getFullYear();
 const roles=["OPERATIONS & BUSINESS INTELLIGENCE","PROCESS IMPROVEMENT","HEALTHCARE OPERATIONS","WORKFLOW AUTOMATION"];
 const role=$("#role"),reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
