@@ -443,3 +443,61 @@ section[id]{scroll-margin-top:100px}
  .project-card h3{min-height:0;font-size:14px}
  .modal-banner i{max-width:58%;text-align:right;font-size:6px}
 }
+
+
+/* Garage identity pass — cinematic framing, track marks and dossier treatment */
+.hero{background:
+ radial-gradient(ellipse at 50% 44%,rgba(0,210,190,.075),transparent 35%),
+ radial-gradient(ellipse at 50% 50%,#101b2b 0,#080f1a 54%,#050911 100%)}
+.hero:before{background:
+ linear-gradient(90deg,transparent 49.92%,rgba(0,210,190,.2) 50%,transparent 50.08%),
+ linear-gradient(0deg,rgba(0,0,0,.55),transparent 42%,rgba(0,0,0,.2))}
+.hero-grid{width:min(900px,90vw);border-color:rgba(0,210,190,.16);box-shadow:0 0 0 52px rgba(0,210,190,.018),0 0 0 105px rgba(0,210,190,.012),inset 0 0 90px rgba(0,210,190,.025);animation:garagePulse 9s ease-in-out infinite alternate}
+@keyframes garagePulse{from{opacity:.55;transform:translate(-50%,-46%) scale(.98)}to{opacity:1;transform:translate(-50%,-46%) scale(1.02)}}
+.hero-orbit{border-color:rgba(0,210,190,.17);box-shadow:0 0 35px rgba(0,210,190,.025)}
+.hero-rail{position:absolute;z-index:2;top:50%;display:flex;flex-direction:column;gap:15px;transform:translateY(-50%);color:#65778b;font:700 8px var(--body);letter-spacing:1.4px}
+.hero-rail-left{left:3.1vw;align-items:center}
+.hero-rail-right{right:3.1vw;align-items:flex-end}
+.hero-rail span:first-child{color:var(--pet)}
+.hero-rail i{width:1px;height:54px;background:linear-gradient(var(--pet),transparent)}
+.hero-rail-right span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:7px}
+.hero-content{max-width:900px}
+.hero-signal{box-shadow:0 0 35px rgba(0,210,190,.06)}
+.hero-status span{backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(64px,10vw,132px);letter-spacing:-.055em;text-shadow:0 8px 55px rgba(0,0,0,.45)}
+.hero h1 em{color:#d9e4eb;font-weight:500}
+.hero-tag{color:#b0bdc9}
+.hero-stats{max-width:720px;border-color:rgba(0,210,190,.25)}
+.hero-stats article{background:linear-gradient(180deg,rgba(14,25,40,.62),rgba(6,12,21,.15))}
+.hero-telemetry{max-width:720px;border-color:rgba(0,210,190,.2);box-shadow:0 15px 50px #0004}
+.hero-bottomline{color:#8798aa}
+.profile-card{position:relative;overflow:hidden;padding:13px;background:linear-gradient(155deg,#121f30,#080e18);box-shadow:0 22px 60px #0006}
+.profile-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--pet),transparent 70%)}
+.profile-photo{height:390px}
+.profile-photo:before{content:"";position:absolute;z-index:1;inset:12px;border:1px solid rgba(255,255,255,.13);pointer-events:none}
+.profile-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.profile-card:hover .profile-photo img{transform:scale(1.035);filter:saturate(.95) contrast(1.08)}
+.photo-caption{position:absolute;z-index:2;left:13px;bottom:13px;color:#d6e1e8;font:700 7px var(--body);letter-spacing:1.1px}
+.photo-caption i{display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--pet);box-shadow:0 0 8px var(--pet)}
+.profile-card-top{display:flex;justify-content:space-between;gap:8px;margin:13px 3px 0;color:#708399;font:700 7px var(--body);letter-spacing:1px}
+.profile-name{margin-top:9px;font-size:28px}
+.profile-copy{position:relative}
+.profile-copy:before{content:"PROFILE / 001";position:absolute;right:0;top:-25px;color:#53677c;font:700 7px var(--body);letter-spacing:1.4px}
+.profile-copy h2{letter-spacing:-.035em}
+.profile-copy>p:not(.eyebrow){max-width:610px}
+.career-list article{transition:background .2s,border-color .2s}
+.career-list article:hover{background:rgba(0,210,190,.035)}
+@media(max-width:1000px){
+ .hero-rail-left{left:16px}.hero-rail-right{right:16px}
+ .hero-content{max-width:760px}
+}
+@media(max-width:720px){
+ .hero{min-height:850px}
+ .hero-rail{display:none}
+ .hero h1{font-size:clamp(54px,12vw,82px)}
+ .hero-stats{margin:30px auto 16px}
+ .hero-telemetry{margin:14px auto 18px}
+ .profile-photo{height:350px}
+ .profile-copy:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hero-grid{animation:none}}
