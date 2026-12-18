@@ -413,3 +413,31 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   .hero::before{animation:none!important;background-position:50% 0;opacity:.8}
   .live-dot{animation:none!important}
 }
+
+
+/* Matching travelling red scan line between the name and role */
+.hero-scan-line{
+  position:relative;
+  display:block;
+  width:min(620px,78vw);
+  height:1px;
+  margin:18px auto 0;
+  overflow:hidden;
+  pointer-events:none;
+  background:transparent;
+}
+.hero-scan-line::after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:26%;
+  height:1px;
+  background:linear-gradient(90deg,transparent 0%,#e21f32 35%,#ff4658 50%,#e21f32 65%,transparent 100%);
+  filter:drop-shadow(0 0 3px #ff304a);
+  opacity:0;
+  animation:hero-red-sweep 1.15s linear infinite;
+}
+.roleline{margin-top:18px}
+@media(prefers-reduced-motion:reduce){
+  .hero-scan-line::after{animation:none!important;left:37%;opacity:.8}
+}
