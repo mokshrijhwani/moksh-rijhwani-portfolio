@@ -378,7 +378,7 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   height:1px;
   pointer-events:none;
   background:linear-gradient(90deg,transparent 0%,#e21f32 35%,#ff4658 50%,#e21f32 65%,transparent 100%);
-  background-size:18% 100%;
+  background-size:26% 100%;
   background-repeat:no-repeat;
   background-position:-20% 0;
   opacity:0;
