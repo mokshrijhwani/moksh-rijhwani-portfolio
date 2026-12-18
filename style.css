@@ -53,3 +53,10 @@
 .skill-card footer span{white-space:nowrap}
 body>footer{min-height:76px}
 @media(max-width:650px){body>footer{padding:22px 17px;flex-wrap:wrap;gap:12px}body>footer>span{order:3;width:100%}body>footer small{margin-left:auto;font-size:7px}}
+
+
+/* Hero rhythm: match the reference's full-bleed red separator beneath the name */
+.hero h1:after{content:"";position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);width:100vw;height:1px;background:linear-gradient(90deg,transparent 0,#7f252d 12%,#a72c35 50%,#7f252d 88%,transparent 100%)}
+.hero .roleline{margin-top:78px}
+.hero .hero-tag{margin-top:19px}
+@media(max-width:650px){.hero h1:after{bottom:-25px}.hero .roleline{margin-top:58px}.hero .hero-tag{font-size:10px;letter-spacing:.6px}}
