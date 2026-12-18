@@ -366,7 +366,7 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 @media(prefers-reduced-motion:reduce){.response-wave{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}}
 
 
-/* Racing telemetry sweep: darker, faster red horizon line */
+/* Bright, fast red telemetry sweep and animated live-status signal */
 .hero::after{
   content:"";
   position:absolute;
@@ -374,20 +374,39 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   top:54%;
   left:0;
   width:100%;
-  height:1px;
+  height:2px;
   pointer-events:none;
-  background:linear-gradient(90deg,transparent 0%,#54151f 18%,#8d202b 48%,#54151f 82%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,#9e1e2b 18%,#ff3548 48%,#d32338 72%,transparent 100%);
   background-size:220% 100%;
   background-position:100% 0;
-  opacity:.58;
-  box-shadow:0 0 5px #8d202b26;
+  opacity:.92;
+  box-shadow:0 0 8px #ff354866,0 0 18px #ff354833;
   animation:hero-red-sweep 2.4s linear infinite;
 }
 @keyframes hero-red-sweep{
-  from{background-position:100% 0;opacity:.28}
-  45%{opacity:.62}
-  to{background-position:-120% 0;opacity:.28}
+  from{background-position:100% 0;opacity:.65}
+  45%{opacity:1}
+  to{background-position:-120% 0;opacity:.65}
 }
 .hero>*:not(.hero-grid){z-index:1}
-@media(max-width:650px){.hero::after{top:52%;opacity:.5}}
-@media(prefers-reduced-motion:reduce){.hero::after{animation:none!important;background-position:50% 0;opacity:.45}}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:#38d88b;
+  box-shadow:0 0 0 0 #38d88b88,0 0 8px #38d88b99;
+  animation:live-signal 1.5s ease-out infinite;
+}
+@keyframes live-signal{
+  0%{box-shadow:0 0 0 0 #38d88b88,0 0 8px #38d88b99;opacity:1}
+  70%{box-shadow:0 0 0 7px #38d88b00,0 0 12px #38d88bcc;opacity:1}
+  100%{box-shadow:0 0 0 0 #38d88b00,0 0 8px #38d88b99;opacity:.85}
+}
+@media(max-width:650px){.hero::after{top:52%}}
+@media(prefers-reduced-motion:reduce){
+  .hero::after{animation:none!important;background-position:50% 0;opacity:.85}
+  .live-dot{animation:none!important}
+}
