@@ -395,7 +395,7 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   background-position:-24% 0;
   opacity:.9;
   filter:drop-shadow(0 0 3px #ff344899);
-  animation:hero-red-sweep 3.2s linear infinite;
+  animation:hero-red-sweep 1.6s linear infinite;
 }
 @keyframes hero-red-sweep{
   from{background-position:-24% 0}
