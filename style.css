@@ -691,3 +691,12 @@ html.motion-ready .skill-grid .skill-card.is-visible .spec-gauge-fill{transform:
 
 /* Keep the full reference-style gauges visible on first render */
 html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
+
+
+/* Official-style brand marks in the direct communication channels */
+.contact-channel .contact-brand-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:8px;background:#111824;border:1px solid #30384a}
+.contact-channel .contact-brand-icon svg{display:block;width:23px;height:23px}
+.contact-channel .linkedin-icon{color:#0a66c2;background:#0a1826;border-color:#174b78}
+.contact-channel .gmail-icon{background:#151a23;border-color:#3a414e}
+.contact-channel:hover .contact-brand-icon{transform:translateY(-1px);box-shadow:0 0 16px #ffffff18}
+.contact-channel .contact-brand-icon{transition:transform .2s,box-shadow .2s}
