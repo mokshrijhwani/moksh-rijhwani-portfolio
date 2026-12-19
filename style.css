@@ -495,3 +495,13 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 @media(prefers-reduced-motion:reduce){
   .roleline #role{opacity:1;animation:none!important;transform:none;filter:none;letter-spacing:1px}
 }
+
+
+/* Typewriter title: disable the earlier fade/slide entrance */
+.roleline #role{
+  opacity:1;
+  transform:none;
+  filter:none;
+  letter-spacing:1px;
+  animation:none!important;
+}
