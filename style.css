@@ -505,3 +505,6 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
   letter-spacing:1px;
   animation:none!important;
 }
+
+/* Short personality lines beneath the live system readings */
+.monitor-grid article>i.monitor-tagline{margin-top:7px;color:#c3cad8;font:600 8px/1.4 var(--mono);letter-spacing:.35px}
