@@ -352,9 +352,9 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 .monitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .monitor-grid article{min-width:0;padding:12px 13px;border:1px solid #293246;border-radius:7px;background:linear-gradient(145deg,#0d1420,#090c14)}
 .monitor-grid article>small{display:block;color:#aab4c5;font:10px var(--mono);letter-spacing:.9px}
-.monitor-grid article>b{display:block;margin-top:6px;color:#f3f5fa;font:600 14px var(--mono);overflow-wrap:anywhere}
-.monitor-grid article>i{display:block;margin-top:8px;color:#c3cad8;font:600 10px/1.5 var(--mono);font-style:normal;letter-spacing:.35px}
-#memory-metric,#network-metric{color:#43d38b}
+.monitor-grid article>b{display:block;margin-top:6px;color:#43d38b;font:500 11px var(--mono);overflow-wrap:anywhere}
+.monitor-grid article>i{display:block;margin-top:8px;color:#d2d8e4;font:700 12px/1.5 var(--mono);font-style:normal;letter-spacing:.45px}
+#cpu-metric,#memory-metric,#network-metric{color:#43d38b}
 @media(max-width:650px){
  .response{gap:8px;padding:11px 10px;font-size:9px}
  .response-wave{width:25px;flex-basis:25px}
