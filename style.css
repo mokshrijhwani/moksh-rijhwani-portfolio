@@ -557,3 +557,23 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 @media(max-width:760px){.driver-photo{height:340px}}
 @media(max-width:420px){.driver-photo{height:300px}}
 @media(prefers-reduced-motion:reduce){.driver-photo-label i{animation:none!important}}
+
+
+/* ENTER PIT navigation cue: compact red garage-entry button */
+.scroll-cue{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:128px;
+ padding:12px 20px;
+ border:1px solid #e52d32;
+ border-radius:4px;
+ background:linear-gradient(135deg,#a91622,#e52d32);
+ color:#fff!important;
+ font:700 10px var(--mono);
+ letter-spacing:1.2px;
+ box-shadow:0 0 0 1px #e52d3222,0 8px 24px #e52d3230;
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.scroll-cue:hover{transform:translateY(-2px);background:#f13b43;box-shadow:0 0 0 1px #ff697055,0 10px 30px #e52d3244}
+@media(prefers-reduced-motion:reduce){.scroll-cue{transition:none}}
