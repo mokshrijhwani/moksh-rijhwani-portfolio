@@ -700,3 +700,17 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
 .contact-channel .gmail-icon{background:#151a23;border-color:#3a414e}
 .contact-channel:hover .contact-brand-icon{transform:translateY(-1px);box-shadow:0 0 16px #ffffff18}
 .contact-channel .contact-brand-icon{transition:transform .2s,box-shadow .2s}
+
+
+/* Brand-accurate social icons: protect official colors from inherited link accents */
+.contact-channel .gmail-icon{background:#fff!important;border:1px solid #dfe3e8!important}
+.contact-channel .gmail-icon svg{width:25px;height:25px}
+.contact-channel .gmail-icon svg path:nth-child(1){fill:#4285F4!important}
+.contact-channel .gmail-icon svg path:nth-child(2){fill:#34A853!important}
+.contact-channel .gmail-icon svg path:nth-child(3){fill:#EA4335!important}
+.contact-channel .gmail-icon svg path:nth-child(4){fill:#C5221F!important}
+.contact-channel .gmail-icon svg path:nth-child(5){fill:#FBBC04!important}
+.contact-channel .linkedin-icon{background:#fff!important;border:1px solid #0A66C2!important;padding:0!important}
+.contact-channel .linkedin-icon svg{width:27px;height:27px}
+.contact-channel .linkedin-icon svg rect{fill:#0A66C2!important}
+.contact-channel .linkedin-icon svg path{fill:#fff!important}
