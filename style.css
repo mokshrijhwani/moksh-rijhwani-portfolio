@@ -351,9 +351,9 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 .monitor-heading span:last-child{color:#8993a6}
 .monitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .monitor-grid article{min-width:0;padding:12px 13px;border:1px solid #293246;border-radius:7px;background:linear-gradient(145deg,#0d1420,#090c14)}
-.monitor-grid article>small{display:block;color:#8993a6;font:8px var(--mono);letter-spacing:.7px}
-.monitor-grid article>b{display:block;margin-top:5px;color:#f3f5fa;font:600 13px var(--mono);overflow-wrap:anywhere}
-.monitor-grid article>i{display:block;margin-top:4px;color:#7f899b;font:8px/1.55 var(--mono);font-style:normal}
+.monitor-grid article>small{display:block;color:#aab4c5;font:10px var(--mono);letter-spacing:.9px}
+.monitor-grid article>b{display:block;margin-top:6px;color:#f3f5fa;font:600 14px var(--mono);overflow-wrap:anywhere}
+.monitor-grid article>i{display:block;margin-top:8px;color:#c3cad8;font:600 10px/1.5 var(--mono);font-style:normal;letter-spacing:.35px}
 #memory-metric,#network-metric{color:#43d38b}
 @media(max-width:650px){
  .response{gap:8px;padding:11px 10px;font-size:9px}
@@ -507,4 +507,4 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 }
 
 /* Short personality lines beneath the live system readings */
-.monitor-grid article>i.monitor-tagline{margin-top:7px;color:#c3cad8;font:600 8px/1.4 var(--mono);letter-spacing:.35px}
+.monitor-grid article>i.monitor-tagline{margin-top:7px;color:#c3cad8;font:600 10px/1.5 var(--mono);letter-spacing:.45px}
