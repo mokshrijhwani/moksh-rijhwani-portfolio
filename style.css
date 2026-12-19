@@ -458,7 +458,7 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 .hero-scan-line:not(.hero-scan-line-top)::after,
 .hero::before{
   animation-name:hero-red-sweep;
-  animation-duration:2.4s;
+  animation-duration:1.5s;
   animation-timing-function:linear;
   animation-iteration-count:infinite;
 }
