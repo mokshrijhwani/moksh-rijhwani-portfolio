@@ -614,3 +614,43 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 .skill:nth-of-type(4)>i u{width:88%}
 .skill-card:hover .skill>i u,.skill-card:focus-within .skill>i u{transform:scaleX(1);filter:brightness(1.25) drop-shadow(0 0 4px var(--tone))}
 @media(prefers-reduced-motion:reduce){.skill>i u{transition:none!important}}
+
+
+/* Robust skill gauge bars — dedicated elements avoid legacy icon/underline resets */
+.skill-grid .skill .skill-bar{
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
+ height:5px!important;
+ min-height:5px!important;
+ margin:8px 0 2px!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:2px!important;
+ overflow:hidden!important;
+ background:#252d3b!important;
+ opacity:1!important;
+}
+.skill-grid .skill .skill-bar span{
+ display:block!important;
+ width:82%!important;
+ height:100%!important;
+ min-height:5px!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:2px!important;
+ background:var(--tone)!important;
+ box-shadow:0 0 7px color-mix(in srgb,var(--tone),transparent 42%)!important;
+ transform:scaleX(.88);
+ transform-origin:left center;
+ transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .3s!important;
+}
+.skill-grid .skill:nth-child(3) .skill-bar span{width:73%!important}
+.skill-grid .skill:nth-child(4) .skill-bar span{width:91%!important}
+.skill-grid .skill-card:hover .skill-bar span,
+.skill-grid .skill-card:focus-within .skill-bar span{
+ transform:scaleX(1);
+ filter:brightness(1.22) drop-shadow(0 0 4px var(--tone));
+}
+@media(prefers-reduced-motion:reduce){.skill-grid .skill .skill-bar span{transition:none!important;transform:none!important}}
