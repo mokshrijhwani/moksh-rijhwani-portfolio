@@ -453,18 +453,19 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 .hero-scan-line-top{margin:0 0 18px}
 
 
-/* Run the three red scan streaks sequentially at a faster pace */
+/* Three red scan streaks move simultaneously with evenly spaced positions */
 .hero-scan-line-top::after,
 .hero-scan-line:not(.hero-scan-line-top)::after,
 .hero::before{
-  animation-name:hero-red-sweep-sequential;
+  animation-name:hero-red-sweep;
   animation-duration:2.4s;
   animation-timing-function:linear;
   animation-iteration-count:infinite;
 }
-.hero-scan-line-top::after{animation-delay:0s}
-.hero-scan-line:not(.hero-scan-line-top)::after{animation-delay:.8s}
-.hero::before{animation-delay:1.6s}
+/* At the same moment: top is near the end, middle is halfway, bottom is at the start */
+.hero-scan-line-top::after{animation-delay:-1.6s}
+.hero-scan-line:not(.hero-scan-line-top)::after{animation-delay:-.8s}
+.hero::before{animation-delay:0s}
 @keyframes hero-red-sweep-sequential{
   0%{background-position:-20% 0;opacity:0}
   2.5%{opacity:1}
