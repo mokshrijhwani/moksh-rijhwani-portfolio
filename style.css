@@ -725,3 +725,12 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
 .response-time-panel p{margin:0;color:#aab8bd;font-size:10px;line-height:1.7}
 @keyframes response-status-pulse{50%{box-shadow:0 0 0 5px #39d88c18,0 0 13px #39d88c}}
 @media(prefers-reduced-motion:reduce){.response-time-dot{animation:none!important}}
+
+
+/* Location row styled consistently with the reference contact rows */
+.contact-location{display:flex;flex-direction:row;align-items:center;gap:13px;margin-top:4px;padding:14px 0 2px;border-top:0}
+.contact-location .location-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid #553039;border-radius:7px;background:#351319;color:#ef777d}
+.contact-location .location-icon svg{display:block;width:17px;height:17px}
+.contact-location .location-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.contact-location .location-copy small{font:9px var(--mono);color:#929bad;letter-spacing:.7px}
+.contact-location .location-copy b{font:600 12px var(--body);color:#e7eaf0;line-height:1.45}
