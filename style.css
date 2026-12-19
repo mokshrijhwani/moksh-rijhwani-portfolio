@@ -687,3 +687,7 @@ html.motion-ready .skill-grid .skill-card.is-visible .spec-gauge-fill{transform:
 @media(max-width:950px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.skill-grid{grid-template-columns:1fr;gap:12px}.skill-grid .skill-card{padding:16px}.skill-row-top>b{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.skill-grid .skill-card,.skill-grid .skill-head>span,.spec-gauge-fill{transition:none!important}.spec-gauge-fill{transform:scaleX(1)!important}.skill-grid .skill-card:hover{transform:none}}
+
+
+/* Keep the full reference-style gauges visible on first render */
+html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
