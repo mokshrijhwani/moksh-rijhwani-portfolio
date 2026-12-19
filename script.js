@@ -8,9 +8,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav?.classL
 document.addEventListener("click",event=>{if(nav?.classList.contains("open")&&!nav.contains(event.target)&&!menu?.contains(event.target))closeMobileNav()});
 
 $("#year").textContent=new Date().getFullYear();
-const roles=["OPERATIONS & BUSINESS INTELLIGENCE ANALYST","PROCESS IMPROVEMENT","HEALTHCARE OPERATIONS","WORKFLOW AUTOMATION"];
-const role=$("#role"),reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(role){let roleIndex=0,charIndex=0,deleting=false;role.textContent="";const typeRole=()=>{const current=roles[roleIndex];charIndex+=deleting?-1:1;role.textContent=current.slice(0,charIndex);let delay=deleting?38:72;if(!deleting&&charIndex===current.length){deleting=true;delay=1600}else if(deleting&&charIndex===0){deleting=false;roleIndex=(roleIndex+1)%roles.length;delay=320}window.setTimeout(typeRole,delay)};window.setTimeout(typeRole,500)}
+const role=$("#role");
 const sections=$$("main section[id]"),links=$$(".dock nav a");
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>{const active=link.hash==="#"+entry.target.id;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")})}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(section=>observer.observe(section))}
 const cases={
