@@ -604,3 +604,13 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 @media(max-width:650px){.skill-grid{grid-template-columns:1fr;gap:12px}.skill-card{min-height:0;padding:18px 17px 14px}}
 @media(hover:none){.skill-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.skill-card,.skill-card:before,.skill-head>span,.skill>i:after{transition:none!important}.skill-card:hover{transform:none}}
+
+
+/* Colored component-performance bars beneath every listed skill */
+.skill>i{position:relative;display:block;height:5px;margin-top:8px;border-radius:2px;background:#252d3b;overflow:hidden;opacity:1}
+.skill>i:after{display:none!important}
+.skill>i u{display:block!important;width:82%;height:100%;border-radius:2px;background:var(--tone);opacity:.92;box-shadow:0 0 7px color-mix(in srgb,var(--tone),transparent 48%);transform:scaleX(.96);transform-origin:left;transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .3s}
+.skill:nth-of-type(3)>i u{width:72%}
+.skill:nth-of-type(4)>i u{width:88%}
+.skill-card:hover .skill>i u,.skill-card:focus-within .skill>i u{transform:scaleX(1);filter:brightness(1.25) drop-shadow(0 0 4px var(--tone))}
+@media(prefers-reduced-motion:reduce){.skill>i u{transition:none!important}}
