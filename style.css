@@ -714,3 +714,14 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
 .contact-channel .linkedin-icon svg{width:27px;height:27px}
 .contact-channel .linkedin-icon svg rect{fill:#0A66C2!important}
 .contact-channel .linkedin-icon svg path{fill:#fff!important}
+
+
+/* Response-time card directly beneath Direct Communication */
+.response-time-panel{margin-top:0;padding:18px 19px;background:linear-gradient(135deg,#0b1b1d,#0b111a 78%);border:1px solid #174b48;border-radius:8px}
+.response-time-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.response-time-heading small{color:#39d88c;font:700 9px var(--mono);letter-spacing:.7px}
+.response-time-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#39d88c;box-shadow:0 0 10px #39d88c;animation:response-status-pulse 1.8s ease-in-out infinite}
+.response-time-panel h4{margin:0 0 7px;color:#edf4f2;font-size:13px;font-weight:700}
+.response-time-panel p{margin:0;color:#aab8bd;font-size:10px;line-height:1.7}
+@keyframes response-status-pulse{50%{box-shadow:0 0 0 5px #39d88c18,0 0 13px #39d88c}}
+@media(prefers-reduced-motion:reduce){.response-time-dot{animation:none!important}}
