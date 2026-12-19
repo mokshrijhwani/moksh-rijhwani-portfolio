@@ -577,3 +577,30 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 }
 .scroll-cue:hover{transform:translateY(-2px);background:#f13b43;box-shadow:0 0 0 1px #ff697055,0 10px 30px #e52d3244}
 @media(prefers-reduced-motion:reduce){.scroll-cue{transition:none}}
+
+
+/* Technical specifications: compact component cards with interactive hover telemetry */
+.skill-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.skill-card{position:relative;min-height:275px;padding:18px 18px 14px;border-radius:8px;background:linear-gradient(150deg,#090d15 0%,#05070c 82%);box-shadow:0 9px 26px #0005;transform:translateY(0);transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s,box-shadow .28s,background .28s}
+.skill-card:before{height:2px;opacity:.8;transition:height .25s,opacity .25s,filter .25s}
+.skill-card:after{font-size:7px;right:14px;top:15px;opacity:.75}
+.skill-head{gap:11px;margin-bottom:17px;padding-bottom:13px;border-bottom:1px solid #252c3b}
+.skill-head>span{width:35px;height:35px;border-radius:6px;font-size:18px;transition:transform .3s,box-shadow .3s}
+.skill-head h3{font-size:13px}
+.skill-head small{font-size:7px;letter-spacing:.55px}
+.skill{margin:12px 0}
+.skill>div{margin-bottom:6px}
+.skill>div b{font-size:10px}
+.skill>div small{font-size:7px;padding:3px 5px;border:1px solid color-mix(in srgb,var(--tone),transparent 65%);border-radius:3px;background:color-mix(in srgb,var(--tone),transparent 93%)}
+.skill>i{height:4px;border-radius:2px;background:#202735;opacity:1}
+.skill>i:after{content:"";display:block;width:100%;height:100%;background:var(--tone);transform:scaleX(.72);transform-origin:left;opacity:.78;transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .3s}
+.skill-card footer{margin-top:15px;padding-top:10px;font-size:7px;letter-spacing:.5px}
+.skill-card footer span{font-size:7px;letter-spacing:2px}
+.skill-card:hover,.skill-card:focus-within{transform:translateY(-7px);border-color:var(--tone);background:linear-gradient(150deg,color-mix(in srgb,var(--tone),#090d15 94%),#05070c 82%);box-shadow:0 17px 38px #0009,0 0 0 1px color-mix(in srgb,var(--tone),transparent 75%),0 0 24px color-mix(in srgb,var(--tone),transparent 88%)}
+.skill-card:hover:before,.skill-card:focus-within:before{height:3px;opacity:1;filter:drop-shadow(0 0 5px var(--tone))}
+.skill-card:hover .skill-head>span,.skill-card:focus-within .skill-head>span{transform:translateY(-2px) scale(1.07);box-shadow:0 0 18px color-mix(in srgb,var(--tone),transparent 72%)}
+.skill-card:hover .skill>i:after,.skill-card:focus-within .skill>i:after{transform:scaleX(1);filter:drop-shadow(0 0 4px var(--tone))}
+@media(max-width:950px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.skill-grid{grid-template-columns:1fr;gap:12px}.skill-card{min-height:0;padding:18px 17px 14px}}
+@media(hover:none){.skill-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.skill-card,.skill-card:before,.skill-head>span,.skill>i:after{transition:none!important}.skill-card:hover{transform:none}}
