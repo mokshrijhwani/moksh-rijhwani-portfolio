@@ -51,31 +51,26 @@ if(!motionQuery.matches){
 
 
 /* Browser-visible system diagnostics. Browsers intentionally do not expose true system CPU load. */
-const memoryMetric=$("#memory-metric"),memoryDetail=$("#memory-detail");
-const networkMetric=$("#network-metric"),networkDetail=$("#network-detail");
+const memoryMetric=$("#memory-metric");
+const networkMetric=$("#network-metric");
 function updateDiagnostics(){
   const memory=performance.memory;
   if(memory&&Number.isFinite(memory.usedJSHeapSize)){
     const used=memory.usedJSHeapSize/1048576;
     const limit=memory.jsHeapSizeLimit/1048576;
     memoryMetric.textContent=used.toFixed(1)+" MB";
-    memoryDetail.textContent="JavaScript heap · "+(Number.isFinite(limit)?limit.toFixed(0)+" MB limit":"browser-reported");
   }else{
     memoryMetric.textContent="UNAVAILABLE";
-    memoryDetail.textContent="This browser does not expose JavaScript heap metrics";
   }
   const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   if(!navigator.onLine){
     networkMetric.textContent="OFFLINE";
-    networkDetail.textContent="Browser reports no network connection";
   }else if(connection){
     const type=connection.effectiveType?connection.effectiveType.toUpperCase():"ONLINE";
     const speed=Number.isFinite(connection.downlink)?connection.downlink+" Mbps":"";
     networkMetric.textContent=[type,speed].filter(Boolean).join(" · ")||"ONLINE";
-    networkDetail.textContent=Number.isFinite(connection.rtt)?"Estimated RTT · "+connection.rtt+" ms":"Browser-reported connection";
   }else{
     networkMetric.textContent="ONLINE";
-    networkDetail.textContent="Connection type is not exposed by this browser";
   }
 }
 updateDiagnostics();
