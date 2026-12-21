@@ -818,3 +818,8 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
 .modal-outcome-block p{margin:9px 0 0}
 @media(max-width:850px){.project-grid-rebuilt{grid-template-columns:1fr 1fr;gap:16px}.project-visual-new{height:225px}.project-copy{padding:18px}}
 @media(max-width:600px){.project-grid-rebuilt{grid-template-columns:1fr;gap:17px}.project-visual-new{height:230px}.project-copy h3{font-size:20px}.modal-feature-block ul{grid-template-columns:1fr}.case-row{grid-template-columns:8px 68px 1fr auto;gap:5px}.automation-flow{gap:3px}.automation-flow>div{padding:8px 3px}.automation-flow>span{font-size:10px}}
+
+.project-visit-link{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding:16px 18px;border:1px solid #548fca;border-radius:5px;background:linear-gradient(100deg,#153452,#0b1725);color:#f4f8ff;font:10px var(--mono);letter-spacing:1.1px;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.project-visit-link:hover{background:linear-gradient(100deg,#1b4a77,#102238);border-color:#83bdff;transform:translateY(-2px)}
+.project-visit-link span{font-size:17px;color:#83bdff}
+.project-visit-link[hidden]{display:none}
