@@ -1157,3 +1157,64 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
  @keyframes statusPulse{50%{box-shadow:0 0 2px #2ac779,0 0 14px #2ac779}}
 }
 @media(prefers-reduced-motion:reduce){.hero-photo-frame,.hero-orbit,.hero-live-dot{animation:none!important}}
+
+
+/* FINCORTEX — cinematic orbital identity / bespoke project banner */
+.fincortex-premium-card{--fc-ice:#dce8ff;--fc-steel:#8594ad;--fc-red:#e05258}
+.fincortex-premium-card .fincortex-project-visual{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:0;height:270px;overflow:hidden;padding:17px 20px 14px;background:radial-gradient(ellipse at 73% 48%,#17283b 0%,#0d1725 27%,transparent 57%),linear-gradient(120deg,#090d15 0%,#0a101a 48%,#080b12 100%)}
+.fincortex-premium-card .fincortex-project-visual:before{content:"";position:absolute;z-index:-2;inset:0;opacity:.18;background-image:linear-gradient(#91a5c21a 1px,transparent 1px),linear-gradient(90deg,#91a5c21a 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at 70% 50%,#000 0,transparent 72%)}
+.fincortex-premium-card .fincortex-project-visual:after{content:"";position:absolute;z-index:-1;inset:0;height:auto;background:linear-gradient(90deg,#080b12 0%,#080b1280 42%,transparent 75%),linear-gradient(0deg,#080b12a8,transparent 28%);pointer-events:none}
+.fc-scene-top,.fc-scene-bottom{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8795aa;font:7px var(--mono);letter-spacing:1.15px}
+.fc-scene-top span{display:flex;align-items:center;gap:8px}
+.fc-scene-top span i{width:5px;height:5px;border-radius:50%;background:#e05258;box-shadow:0 0 9px #e05258}
+.fc-scene-top b{color:#65758d;font-weight:500}
+.fc-scene-main{position:relative;z-index:2;display:flex;align-items:center;min-height:0;flex:1}
+.fc-scene-copy{position:relative;z-index:4;width:54%;padding:4px 0 0 5px}
+.fc-monogram{display:flex;align-items:center;gap:3px;margin-bottom:9px;color:#f1f4fa;font:600 9px var(--mono);letter-spacing:1.8px}
+.fc-monogram span{color:#e05258}
+.fc-scene-title{color:#f2f5fb;font:800 clamp(25px,3.1vw,39px)/.91 var(--body);letter-spacing:-2px}
+.fc-scene-title em{color:#e05258;font-style:normal}
+.fc-scene-title>span{color:#e05258}
+.fc-scene-copy p{margin:12px 0 0;color:#8d9bb0;font:7px/1.8 var(--mono);letter-spacing:1px}
+.fc-scene-rule{display:flex;align-items:center;gap:8px;margin-top:12px;color:#78869a;font:6px var(--mono);letter-spacing:.65px}
+.fc-scene-rule i{display:block;width:23px;height:1px;background:#e05258}
+.fc-cosmos{position:absolute;z-index:1;top:50%;right:-7px;width:58%;height:235px;transform:translateY(-50%);perspective:700px}
+.fc-cosmos-halo{position:absolute;left:50%;top:50%;width:220px;height:220px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#31557830 0,#19314c20 42%,transparent 70%);filter:blur(8px)}
+.fc-cosmos-globe{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);overflow:hidden;border-radius:50%;border:1px solid #7792ad80;background:radial-gradient(circle at 32% 27%,#7898b4 0%,#344f6b 13%,#172d43 38%,#0b1725 67%,#050a12 100%);box-shadow:inset -24px -12px 38px #02050c,inset 12px 10px 25px #a6c9e32b,0 0 45px #4779a644,0 0 95px #244b6d30}
+.fc-globe-lines{position:absolute;inset:-18%;border-radius:50%;opacity:.68;background:repeating-linear-gradient(0deg,transparent 0 13px,#b5d3ed36 14px,#b5d3ed36 15px,transparent 16px 26px),repeating-linear-gradient(90deg,transparent 0 19px,#b5d3ed2c 20px,#b5d3ed2c 21px,transparent 22px 38px);transform:rotate(-18deg) scaleX(.72)}
+.fc-globe-shade{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 25% 20%,transparent 0 22%,#06101d22 45%,#02060dc9 100%),linear-gradient(115deg,transparent 35%,#8fb7d022 50%,transparent 66%)}
+.fc-cosmos-ring{position:absolute;left:50%;top:50%;border:1px solid #7693b45c;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg) scaleY(.36)}
+.fc-ring-one{width:260px;height:260px}
+.fc-ring-two{width:205px;height:205px;transform:translate(-50%,-50%) rotate(54deg) scaleY(.54);border-color:#e0525866}
+.fc-ring-three{width:310px;height:310px;transform:translate(-50%,-50%) rotate(18deg) scaleY(.23);border-style:dashed;border-color:#8299b32e}
+.fc-node{position:absolute;z-index:4;display:flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #35475b;background:#09111cd9;color:#aebbd0;font:6px var(--mono);letter-spacing:.6px;white-space:nowrap;box-shadow:0 5px 16px #0006}
+.fc-node i{width:4px;height:4px;border-radius:50%;background:#e05258;box-shadow:0 0 7px #e05258}
+.fc-node-one{top:19px;left:3%}.fc-node-two{top:48px;right:-2%}.fc-node-three{bottom:38px;left:0}.fc-node-four{bottom:12px;right:5%}
+.fc-cosmos-coordinate{position:absolute;right:4px;top:50%;transform:translateY(-50%);color:#62748c;font:6px var(--mono);letter-spacing:1px;writing-mode:vertical-rl}
+.fc-scene-bottom{padding-top:10px;border-top:1px solid #263448;color:#7e8ba0;font-size:6px;letter-spacing:.9px}
+.fc-scene-bottom>span i{color:#e05258;font-style:normal;margin:0 3px}
+.fc-scene-bottom>b{color:#b9c4d4;font-weight:500}
+.fc-scene-bottom>b i{margin-left:5px;color:#e05258;font-style:normal;font-size:11px}
+.fincortex-premium-card:hover .fc-cosmos-globe{box-shadow:inset -24px -12px 38px #02050c,inset 12px 10px 25px #a6c9e33b,0 0 55px #4779a666,0 0 110px #244b6d45}
+.fincortex-premium-card:hover .fc-ring-one{border-color:#9cb5d17a}
+.fincortex-premium-card:hover .fc-scene-rule i{width:38px;transition:width .3s ease}
+@media(prefers-reduced-motion:no-preference){
+ .fincortex-premium-card .fc-cosmos-globe{animation:fcGlobeBreath 7s ease-in-out infinite alternate}
+ .fincortex-premium-card .fc-ring-one{animation:fcOrbit 30s linear infinite}
+ .fincortex-premium-card .fc-ring-two{animation:fcOrbitReverse 38s linear infinite}
+ @keyframes fcGlobeBreath{from{filter:brightness(.9)}to{filter:brightness(1.13)}}
+ @keyframes fcOrbit{to{transform:translate(-50%,-50%) rotate(336deg) scaleY(.36)}}
+ @keyframes fcOrbitReverse{to{transform:translate(-50%,-50%) rotate(-306deg) scaleY(.54)}}
+}
+@media(prefers-reduced-motion:reduce){.fincortex-premium-card .fc-cosmos-globe,.fincortex-premium-card .fc-ring-one,.fincortex-premium-card .fc-ring-two{animation:none!important}}
+@media(max-width:650px){
+ .fincortex-premium-card .fincortex-project-visual{height:235px;padding:14px 13px 12px}
+ .fc-scene-copy{width:58%;padding-left:1px}
+ .fc-scene-title{font-size:clamp(26px,8vw,35px)}
+ .fc-cosmos{right:-25px;width:61%;height:205px}
+ .fc-cosmos-globe{width:125px;height:125px}
+ .fc-ring-one{width:215px;height:215px}.fc-ring-two{width:175px;height:175px}.fc-ring-three{width:250px;height:250px}
+ .fc-node{font-size:5px;padding:4px 5px}.fc-node-two{right:-7%}.fc-cosmos-coordinate{display:none}
+ .fc-scene-top,.fc-scene-bottom{font-size:5px;letter-spacing:.55px}
+}
+@media(max-width:390px){.fc-scene-title{font-size:25px}.fc-node-two{display:none}.fc-scene-bottom{font-size:5px}}
