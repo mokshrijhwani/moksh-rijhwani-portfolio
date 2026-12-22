@@ -1887,3 +1887,40 @@ body:has(.career-dialog.career-dialog-fallback)::before{
   content:"";position:fixed;inset:0;z-index:99998;
   background:#02040bd9;backdrop-filter:blur(9px);
 }
+
+
+/* Standalone career popup — independent of the native <dialog> API. */
+.career-popup-overlay[hidden]{display:none!important}
+.career-popup-overlay{
+  position:fixed;inset:0;z-index:2147483000;
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(2,4,11,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.career-popup-card{
+  width:min(680px,100%);max-height:min(84vh,780px);overflow:auto;
+  color:#f4f6fb;border:1px solid #3b465c;border-radius:16px;
+  background:radial-gradient(ellipse at 100% 0%,#1b2942 0,transparent 45%),linear-gradient(145deg,#101725,#090d16 70%);
+  box-shadow:0 30px 100px #000b,inset 0 1px 0 #ffffff0b;
+  animation:careerPopupIn .2s ease-out;
+}
+@keyframes careerPopupIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.career-popup-top{display:flex;align-items:center;justify-content:space-between;padding:18px 25px;border-bottom:1px solid #2b3548;color:#9ba8bc;font:9px var(--mono);letter-spacing:1px}
+.career-popup-top b{color:#ee777d}
+.career-popup-top button{width:35px;height:35px;border:1px solid #354157;border-radius:8px;background:#111a29;color:#fff;font-size:24px;cursor:pointer}
+.career-popup-heading{padding:26px 28px 19px}
+.career-popup-heading small{color:#e8797e;font:9px var(--mono);letter-spacing:1px}
+.career-popup-heading h2{margin:10px 0 7px;font:750 clamp(23px,4vw,31px)/1.2 var(--body);letter-spacing:-.8px}
+.career-popup-heading p{margin:0;color:#aebbd0;font:10px/1.6 var(--mono)}
+.career-popup-rule{height:1px;margin:0 28px;background:linear-gradient(90deg,#e0525b,#38445a 45%,transparent)}
+.career-popup-label{padding:22px 28px 5px;color:#8795aa;font:8px var(--mono);letter-spacing:1.2px}
+.career-popup-card ul{list-style:none;margin:0;padding:7px 28px 22px}
+.career-popup-card li{position:relative;margin:0;padding:12px 0 12px 23px;border-bottom:1px solid #222c3d;color:#c5ccda;font:12px/1.75 var(--body)}
+.career-popup-card li:last-child{border:0}
+.career-popup-card li:before{content:"";position:absolute;left:1px;top:19px;width:7px;height:7px;border-radius:2px;background:#e65d66;transform:rotate(45deg)}
+.career-popup-bottom{display:flex;justify-content:space-between;gap:12px;padding:14px 25px;border-top:1px solid #2b3548;color:#718096;font:7px var(--mono);letter-spacing:.6px}
+body.career-popup-active{overflow:hidden}
+.career-company-logo{width:42px;height:42px;object-fit:contain;display:block;border-radius:9px;background:#fff;padding:5px}
+.career-entry>i.career-company-logo-wrap{width:54px;height:54px;display:grid;place-items:center;border-radius:12px;border:1px solid #30394b;background:#fff;overflow:hidden}
+.career-entry>i.career-company-logo-wrap img{width:100%;height:100%;object-fit:contain;padding:5px}
+@media(max-width:650px){.career-popup-overlay{padding:10px}.career-popup-card{max-height:88vh;border-radius:13px}.career-popup-top{padding:14px 17px}.career-popup-heading{padding:21px 19px 16px}.career-popup-rule{margin:0 19px}.career-popup-label{padding:18px 19px 4px}.career-popup-card ul{padding:6px 19px 16px}.career-popup-card li{font-size:11px;padding:10px 0 10px 20px}.career-popup-bottom{padding:11px 15px;font-size:6px}}
