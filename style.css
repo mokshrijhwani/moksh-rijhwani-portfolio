@@ -1966,3 +1966,30 @@ body.career-popup-active{overflow:hidden}
     width:52px;height:52px;min-width:52px;
   }
 }
+
+
+/* Radio channel status above the contact form */
+.radio-channel-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #39f58a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+}
+.radio-channel-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #39f58a;
+  box-shadow: 0 0 6px #39f58a, 0 0 13px rgba(57, 245, 138, 0.85);
+  animation: radioChannelPulse 1.5s ease-in-out infinite;
+}
+@keyframes radioChannelPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px #39f58a, 0 0 13px rgba(57, 245, 138, 0.85); }
+  50% { opacity: 0.55; box-shadow: 0 0 3px #39f58a, 0 0 6px rgba(57, 245, 138, 0.5); }
+}
