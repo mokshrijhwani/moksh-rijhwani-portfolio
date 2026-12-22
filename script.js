@@ -9,6 +9,19 @@ document.addEventListener("click",event=>{if(nav?.classList.contains("open")&&!n
 
 $("#year").textContent=new Date().getFullYear();
 const role=$("#role");
+if(role){
+  const fullRole="OPERATIONS & BUSINESS INTELLIGENCE ANALYST";
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduceMotion){role.textContent=fullRole}
+  else{
+    let position=0;
+    const typeNext=()=>{
+      role.textContent=fullRole.slice(0,position);
+      if(position<fullRole.length){position++;window.setTimeout(typeNext,48)}
+    };
+    window.setTimeout(typeNext,650);
+  }
+}
 const sections=$$("main section[id]"),links=$$(".dock nav a");
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>{const active=link.hash==="#"+entry.target.id;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")})}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(section=>observer.observe(section))}
 const cases={
