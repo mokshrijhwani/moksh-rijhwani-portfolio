@@ -1671,3 +1671,7 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
 }
 
 
+
+
+/* Keep the longer team-environment label visually balanced. */
+.driver-stats > div:nth-child(2) > b{font-size:clamp(12px,1.25vw,16px);letter-spacing:-.35px;white-space:nowrap}
