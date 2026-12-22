@@ -2,7 +2,7 @@
 const $=(s,root=document)=>root.querySelector(s),$$=(s,root=document)=>[...root.querySelectorAll(s)];
 const nav=$(".dock nav"),menu=$(".nav-toggle");
 menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
-$(".dock nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open navigation")}));
+$$(".dock nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open navigation")}));
 function closeMobileNav({restoreFocus=false}={}){if(!nav?.classList.contains("open"))return;nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open navigation");if(restoreFocus)menu?.focus()}
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav?.classList.contains("open"))closeMobileNav({restoreFocus:true})});
 document.addEventListener("click",event=>{if(nav?.classList.contains("open")&&!nav.contains(event.target)&&!menu?.contains(event.target))closeMobileNav()});
