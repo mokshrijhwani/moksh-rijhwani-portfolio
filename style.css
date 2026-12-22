@@ -1359,3 +1359,109 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
  .fincortex-premium-card .fc-scene-title{font-size:25px}
  .fincortex-premium-card .fc-market-art{right:-10px;width:58%}
 }
+
+/* PROJECT PORTFOLIO — unified premium visual system */
+.project-card:not(.project-fincortex) .premium-art{
+ height:250px;display:flex;flex-direction:column;justify-content:space-between;
+ padding:15px 17px 12px;isolation:isolate;position:relative;overflow:hidden;
+ background:#090d15;border:0;
+}
+.project-card:not(.project-fincortex) .premium-art:before{
+ content:"";position:absolute;z-index:-1;inset:0;opacity:.38;
+ background-image:linear-gradient(#7c8ca31a 1px,transparent 1px),linear-gradient(90deg,#7c8ca31a 1px,transparent 1px);
+ background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 90%,transparent);
+}
+.project-card:not(.project-fincortex) .premium-art:after{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#080a10a8,transparent 75%),linear-gradient(0deg,#080a10a8,transparent 30%);
+}
+.project-card:not(.project-fincortex) .art-top,.project-card:not(.project-fincortex) .art-bottom{
+ position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;
+ color:#8c9aad;font:7px var(--mono);letter-spacing:.9px;
+}
+.project-card:not(.project-fincortex) .art-top b{color:#d1d9e4;font-weight:500}
+.project-card:not(.project-fincortex) .art-bottom{padding-top:8px;border-top:1px solid #9ba9bc24;color:#8492a5;font-size:6px}
+.project-card:not(.project-fincortex) .art-bottom b{color:#e35b63;font-weight:500}
+.project-card:not(.project-fincortex) .project-visual{isolation:isolate}
+.project-card:not(.project-fincortex) .project-visual:before{display:none}
+.project-card:not(.project-fincortex) .art-sla{background:radial-gradient(ellipse at 78% 52%,#17433380,transparent 56%),linear-gradient(120deg,#080d12,#0b1719 70%,#080d12)}
+.sla-art-body{position:relative;z-index:2;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:12px;flex:1;padding:7px 3px}
+.sla-hero-metric small,.sla-chart-head,.sla-axis{display:block;color:#91a69f;font:6px var(--mono);letter-spacing:.7px}
+.sla-hero-metric strong{display:block;margin:5px 0 2px;color:#f2f6f4;font:700 clamp(35px,4vw,49px)/1 var(--body);letter-spacing:-2px}
+.sla-hero-metric strong span{font-size:20px;color:#56d49a}
+.sla-delta{color:#50d39a;font:6px var(--mono);letter-spacing:.7px}
+.sla-chart{align-self:end;padding:10px 9px 7px;border:1px solid #5b8d7740;background:#06110da6}
+.sla-chart-head{display:flex;justify-content:space-between;gap:5px;color:#c2d0c8;font-size:6px}
+.sla-chart-head b{color:#718c7f;font-weight:400}
+.sla-bars{height:88px;display:flex;align-items:end;gap:6px;padding:10px 2px 0;border-bottom:1px solid #78938740;background:repeating-linear-gradient(0deg,transparent 0 21px,#8ca99a13 22px)}
+.sla-bars i{flex:1;height:var(--v);background:linear-gradient(0deg,#1a6047,#51c58d);border-top:1px solid #9ce4bf;box-shadow:0 0 12px #35b77a1a}
+.sla-axis{display:flex;justify-content:space-between;margin-top:5px;font-size:5px;color:#748c7f}
+.project-card:not(.project-fincortex) .art-escalation{background:radial-gradient(ellipse at 15% 60%,#4b2b1c70,transparent 52%),linear-gradient(120deg,#100d0d,#17100f 65%,#0b0d12)}
+.esc-art-body{position:relative;z-index:2;display:grid;grid-template-columns:.7fr 1.3fr;gap:14px;align-items:center;flex:1;padding:7px 3px}
+.esc-priority{height:135px;padding:10px;border:1px solid #a46b3b44;background:linear-gradient(145deg,#2a1b17b8,#0c0d12)}
+.esc-priority small,.esc-priority span{display:block;color:#a99a8c;font:6px var(--mono);letter-spacing:.6px}
+.esc-priority strong{display:block;color:#f4eee8;font:700 48px/.95 var(--body);margin:8px 0 2px}
+.esc-priority-line{height:2px;width:100%;margin:9px 0;background:linear-gradient(90deg,#e05d51 0 25%,#d99a4c 25% 50%,#4bb88a 50% 75%,#617d9e 75%)}
+.esc-priority>b{font:6px/1.6 var(--mono);color:#c7b6a7;letter-spacing:.7px}
+.esc-case-list{border:1px solid #a38c7130;background:#0b0d12d9}
+.esc-case-head{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #a38c7128;color:#9d978f;font:6px var(--mono)}
+.esc-case{display:grid;grid-template-columns:7px 1fr auto;align-items:center;gap:7px;padding:7px 8px;border-bottom:1px solid #ffffff0c}
+.esc-case:last-child{border:0}.esc-case>i{width:5px;height:5px;border-radius:50%}
+.esc-case .urgent{background:#e35d5d;box-shadow:0 0 8px #e35d5d}.esc-case .watch{background:#d6a15b}.esc-case .stable{background:#50c28d}.esc-case .review{background:#7197c5}
+.esc-case span{display:flex;flex-direction:column;gap:2px}.esc-case span b{color:#dce0e5;font:6px var(--mono)}.esc-case span small{color:#818b99;font-size:6px}.esc-case strong{color:#d4a17a;font:6px var(--mono);font-weight:500}
+.project-card:not(.project-fincortex) .art-process{background:radial-gradient(ellipse at 55% 60%,#39224e80,transparent 58%),linear-gradient(120deg,#0d0b14,#171021 70%,#0b0d12)}
+.flow-art-heading{position:absolute;z-index:2;left:18px;top:55px}
+.flow-art-heading small,.mis-art-heading small{display:block;color:#b6a0cb;font:6px var(--mono);letter-spacing:.8px}
+.flow-art-heading strong,.mis-art-heading strong{display:block;margin-top:5px;color:#f4f0f7;font:700 25px/.95 var(--body);letter-spacing:-1px}
+.flow-art-heading em,.mis-art-heading em{font-style:normal;color:#bb83e5}
+.flow-art-track{position:relative;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:70px 1px 0}
+.flow-step{width:53px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #9b6dc044;background:#130e1dcf;box-shadow:0 8px 18px #0003}
+.flow-step i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#362044;color:#d6a8f5;font:6px var(--mono);font-style:normal}
+.flow-step b{color:#e9e0f0;font:6px var(--mono)}.flow-step small{color:#9587a2;font-size:6px}
+.flow-link{color:#b881e4;font:8px var(--mono)}
+.flow-art-foot{position:relative;z-index:3;display:flex;align-items:center;gap:7px;color:#b4a2c2;font:6px var(--mono);letter-spacing:.6px}
+.flow-pulse{width:5px;height:5px;border-radius:50%;background:#bd83e8;box-shadow:0 0 8px #bd83e8}
+.project-card:not(.project-fincortex) .art-mis{background:radial-gradient(ellipse at 82% 50%,#4c351d65,transparent 58%),linear-gradient(120deg,#100e0b,#17130e 70%,#0b0d12)}
+.mis-art-heading{position:absolute;z-index:2;left:18px;top:57px}
+.mis-art-heading small{color:#bca17c}.mis-art-heading strong{font-size:24px}.mis-art-heading em{color:#d8aa62}
+.mis-art-sheet{position:absolute;z-index:3;right:13px;top:50px;width:57%;padding:9px;border:1px solid #b4945a40;background:#0b0d11eF;box-shadow:0 12px 30px #0008;transform:perspective(600px) rotateY(-7deg)}
+.mis-sheet-head{display:flex;justify-content:space-between;gap:4px;padding-bottom:7px;border-bottom:1px solid #b4945a30;color:#e4d8c4;font:6px var(--mono)}
+.mis-sheet-head span{color:#a38e6e;font-size:5px}
+.mis-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:9px 0}
+.mis-kpis div{display:flex;flex-direction:column;gap:3px}.mis-kpis small{color:#a9987d;font:5px var(--mono)}.mis-kpis b{color:#f0e6d5;font:600 14px var(--body)}
+.mis-table{display:grid;grid-template-columns:1.1fr .5fr .8fr;gap:0 5px;border-top:1px solid #a88c5a30}
+.mis-table>*{padding:5px 2px;border-bottom:1px solid #ffffff0c;color:#c7c0b4;font:5px var(--mono);font-style:normal}
+.mis-table span{color:#9e8969}.mis-table i{color:#d5ad6c}
+.project-card:not(.project-fincortex) .art-trading{background:radial-gradient(ellipse at 68% 48%,#153b4c80,transparent 58%),linear-gradient(120deg,#080e14,#0b1720 70%,#080b11)}
+.trade-art-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:end;margin:6px 3px 0}
+.trade-art-head small{display:block;color:#8ba7b4;font:6px var(--mono);letter-spacing:.7px}
+.trade-art-head strong{display:block;margin-top:3px;color:#f0f4f7;font:700 22px var(--body);letter-spacing:-.8px}
+.trade-art-head strong i{color:#e15a62;font-style:normal;font-size:14px}
+.trade-tag{padding:5px 7px;border:1px solid #5b849244;color:#9cc0cd;font:5px var(--mono);letter-spacing:.6px}
+.trade-chart{position:relative;z-index:2;height:95px;margin:0 4px;overflow:hidden}
+.trade-grid{position:absolute;inset:0;background-image:linear-gradient(#8aa4b21c 1px,transparent 1px),linear-gradient(90deg,#8aa4b214 1px,transparent 1px);background-size:100% 24px,34px 100%}
+.trade-candles{position:absolute;inset:5px 5px 0}
+.trade-candles i{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:4px;background:linear-gradient(#67c9a0,#27785f);border-radius:1px}
+.trade-candles i:before{content:"";position:absolute;left:1px;top:-7px;width:1px;height:calc(100% + 14px);background:#74d6aa99}
+.trade-candles i:nth-child(3n){background:linear-gradient(#e16c73,#9d3947)}.trade-candles i:nth-child(3n):before{background:#e16c7399}
+.trade-average{position:absolute;left:0;right:0;top:52%;height:1px;transform:rotate(-9deg);background:linear-gradient(90deg,transparent,#5db7d5 15% 85%,transparent);box-shadow:0 0 8px #5db7d577}
+.trade-indicators{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 4px}
+.trade-indicators span{padding:6px 5px;border:1px solid #54869a30;background:#07121bc9;color:#809ba8;font:5px var(--mono);white-space:nowrap}
+.trade-indicators b{display:block;margin-bottom:2px;color:#b5dce8;font-size:7px}
+@media(max-width:650px){
+ .project-card:not(.project-fincortex) .premium-art{height:240px;padding:13px}
+ .sla-art-body{grid-template-columns:.72fr 1.28fr;gap:7px}
+ .sla-chart{padding:8px 6px 5px}.sla-bars{gap:4px;height:78px}
+ .esc-art-body{grid-template-columns:.65fr 1.35fr;gap:8px}
+ .esc-priority{padding:8px}.esc-priority strong{font-size:39px}
+ .flow-art-heading{left:14px;top:52px}.flow-art-track{gap:2px;margin-top:75px}
+ .flow-step{width:44px;height:61px}.flow-link{font-size:6px}
+ .mis-art-heading{left:13px;top:60px}.mis-art-heading strong{font-size:21px}
+ .mis-art-sheet{right:8px;width:59%;padding:7px}
+ .trade-chart{height:88px}
+}
+@media(max-width:390px){
+ .project-card:not(.project-fincortex) .art-top,.project-card:not(.project-fincortex) .art-bottom{font-size:5px}
+ .flow-art-heading strong{font-size:22px}.flow-step{width:39px}.flow-step b{font-size:5px}.flow-link{font-size:5px}
+ .mis-art-sheet{width:61%}.mis-kpis b{font-size:12px}
+}
