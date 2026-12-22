@@ -839,3 +839,48 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
 .fincortex-native-dialog .project-visit-link{display:flex!important;margin-top:22px}
 .fincortex-dialog-note{margin-bottom:0;color:#788ca3!important;font:9px var(--mono)}
 @media(max-width:560px){.fincortex-dialog-features{grid-template-columns:1fr}.fincortex-dialog-head h2{font-size:24px}}
+
+
+/* FINCORTEX showcase — refined editorial layout and electric-blue / mint accents. */
+.fincortex-native-dialog{width:min(900px,calc(100% - 28px));max-height:min(90vh,900px);padding:clamp(22px,4.2vw,48px);border:1px solid #29445d;border-radius:18px;background:radial-gradient(ellipse at 88% 10%,rgba(24,104,160,.19),transparent 34%),linear-gradient(145deg,#0c1724 0%,#080e18 58%,#070b12 100%);color:#f3f7fc;box-shadow:0 35px 120px #000e}
+.fincortex-native-dialog::backdrop{background:rgba(1,5,12,.86);backdrop-filter:blur(12px)}
+.fincortex-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:0 0 19px;border-bottom:1px solid rgba(121,166,202,.17)}
+.fincortex-dialog-brand{display:flex;align-items:center;gap:13px}
+.fincortex-mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #397aa2;border-radius:9px;background:linear-gradient(145deg,#122d42,#0b1725);color:#e8f7ff;font:700 16px var(--mono);box-shadow:inset 0 0 18px #1a7cb522}
+.fincortex-mark span{color:#65e0c0}
+.fincortex-kicker,.fincortex-overline,.fincortex-section-heading>span,.fincortex-bottom-label,.fincortex-dialog-foot{font:9px var(--mono);letter-spacing:1.35px;color:#86a3bc}
+.fincortex-kicker{display:flex;align-items:center;gap:10px}
+.fincortex-kicker i{width:5px;height:5px;border-radius:50%;background:#63dfbd;box-shadow:0 0 10px #63dfbd}
+.fincortex-dialog-close{width:38px;height:38px;border:1px solid #30465b;border-radius:10px;background:#101e2c;color:#c9d8e7;font-size:24px;line-height:1;cursor:pointer;transition:.2s ease}
+.fincortex-dialog-close:hover{border-color:#63c9e8;color:#fff;background:#142b3c}
+.fincortex-dialog-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(30px,5vw,54px) 0 38px;border-bottom:1px solid rgba(121,166,202,.17)}
+.fincortex-dialog-copy{position:relative;z-index:1;max-width:610px}
+.fincortex-overline{color:#65dfc0;margin-bottom:15px}
+.fincortex-dialog-copy h2{margin:0;color:#f5f8fc;font-size:clamp(30px,5.1vw,49px);line-height:1.08;letter-spacing:-1.7px;font-weight:700}
+.fincortex-dialog-copy h2 em{font-style:normal;color:#7ac9f2}
+.fincortex-dialog-copy .fincortex-lead{max-width:590px;margin:19px 0 0;color:#aebfd0;font-size:14px;line-height:1.85}
+.fincortex-orbit{position:relative;flex:0 0 145px;width:145px;height:145px;display:grid;place-items:center;border:1px solid rgba(91,177,220,.23);border-radius:50%;background:radial-gradient(circle,#15314a 0%,#0b1725 48%,transparent 70%);box-shadow:0 0 55px #1685b51c,inset 0 0 30px #1c83b51c}
+.fincortex-orbit-ring{position:absolute;inset:12px;border:1px dashed rgba(109,207,221,.46);border-radius:50%;transform:rotate(-25deg) scaleX(.72)}
+.fincortex-orbit-ring:after{content:"";position:absolute;top:13px;right:14px;width:7px;height:7px;border-radius:50%;background:#67e1c0;box-shadow:0 0 13px #67e1c0}
+.fincortex-orbit-core{display:grid;place-items:center;width:57px;height:57px;border:1px solid #4b9ec0;border-radius:16px;background:linear-gradient(145deg,#17405a,#0b1b2a);color:#eafaff;font:700 18px var(--mono);letter-spacing:-1px;box-shadow:0 0 30px #2698c52b}
+.fincortex-orbit>span{position:absolute;right:-4px;bottom:3px;color:#7f9cb4;font:8px/1.5 var(--mono);letter-spacing:1px}
+.fincortex-section-heading{padding:30px 0 18px}
+.fincortex-section-heading>span{color:#65dfc0}
+.fincortex-section-heading h3{margin:10px 0 7px;color:#f0f5fa;font-size:clamp(19px,3vw,25px);letter-spacing:-.5px}
+.fincortex-section-heading p{max-width:650px;margin:0;color:#94a8bb;font-size:12px;line-height:1.75}
+.fincortex-dialog-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 30px}
+.fincortex-dialog-features article{display:grid;grid-template-columns:31px 1fr 14px;align-items:start;gap:12px;min-height:112px;padding:17px 16px;border:1px solid #20374a;border-radius:10px;background:linear-gradient(135deg,rgba(17,38,56,.78),rgba(9,19,30,.82));transition:border-color .2s ease,transform .2s ease,background .2s ease}
+.fincortex-dialog-features article:hover{transform:translateY(-2px);border-color:#36799a;background:linear-gradient(135deg,rgba(19,52,72,.88),rgba(9,22,34,.9))}
+.fincortex-feature-index{padding-top:2px;color:#5dd8bd;font:10px var(--mono)}
+.fincortex-dialog-features h4{margin:0 0 7px;color:#e6f1f8;font:10px var(--mono);letter-spacing:.65px}
+.fincortex-dialog-features p{margin:0;color:#91a7b9;font-size:11px;line-height:1.65}
+.fincortex-dialog-features article>b{color:#5baed2;font-size:13px;font-weight:400}
+.fincortex-dialog-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px;border:1px solid #25455a;border-radius:11px;background:linear-gradient(100deg,#102b3b,#0d1b2a 70%,#101b29)}
+.fincortex-bottom-label{color:#65dfc0}
+.fincortex-dialog-bottom p{margin:7px 0 0;color:#d8e5ef;font-size:13px}
+.fincortex-native-dialog .project-visit-link{display:inline-flex!important;align-items:center;justify-content:center;gap:18px;min-height:44px;margin:0;padding:0 18px;border:1px solid #55bde0;border-radius:7px;background:linear-gradient(110deg,#1689b9,#2366c6);color:#fff;text-decoration:none;font:10px var(--mono);letter-spacing:.7px;box-shadow:0 8px 26px #137eb52b;transition:transform .2s ease,filter .2s ease}
+.fincortex-native-dialog .project-visit-link:hover{transform:translateY(-2px);filter:brightness(1.13)}
+.fincortex-native-dialog .project-visit-link span{font-size:15px}
+.fincortex-dialog-foot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:#647e94;font-size:8px}
+@media(max-width:620px){.fincortex-native-dialog{padding:21px 18px;border-radius:13px}.fincortex-dialog-hero{padding:32px 0 27px}.fincortex-orbit{flex-basis:88px;width:88px;height:88px;opacity:.8}.fincortex-orbit-core{width:43px;height:43px;border-radius:12px;font-size:14px}.fincortex-orbit>span{font-size:6px}.fincortex-dialog-copy h2{font-size:clamp(28px,8vw,39px);letter-spacing:-1px}.fincortex-dialog-copy .fincortex-lead{font-size:12px}.fincortex-dialog-features{grid-template-columns:1fr}.fincortex-dialog-features article{min-height:unset}.fincortex-dialog-bottom{align-items:flex-start;flex-direction:column}.fincortex-native-dialog .project-visit-link{width:100%}.fincortex-dialog-foot{flex-direction:column}}
+@media(max-width:390px){.fincortex-orbit{display:none}.fincortex-kicker{font-size:8px}.fincortex-dialog-copy h2{font-size:29px}}
