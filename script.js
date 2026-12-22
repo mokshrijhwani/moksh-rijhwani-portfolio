@@ -29,7 +29,7 @@ document.addEventListener("keydown",event=>{if(!modal?.classList.contains("open"
 const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
 if(!motionQuery.matches){
   document.documentElement.classList.add("motion-ready");
-  const revealTargets=[".section-label",".section>h2",".section-intro",".profile-grid",".career",".education-panel",".skill-card",".impact-panel",".project-card",".contact-side>.panel",".form-panel"];
+  const revealTargets=[".section-label",".section>h2",".section-intro",".driver-profile",".driver-bio",".driver-tiles",".pit-crew",".career",".career article",".education-panel",".skill-card",".impact-panel",".project-card",".contact-info.panel",".form-panel"];
   const revealNodes=revealTargets.flatMap(selector=>$(selector));
   revealNodes.forEach((node,index)=>{
     node.classList.add("motion-reveal");
