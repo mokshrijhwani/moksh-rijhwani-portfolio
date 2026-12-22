@@ -1716,3 +1716,19 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
  .reference-monitor b{font-size:5px}.reference-monitor strong{font-size:5px}
 }
 @media(max-width:390px){.reference-response{font-size:7px;gap:7px}.reference-pills{margin:16px 0 20px}.reference-role{font-size:10px}.reference-stats small{letter-spacing:-.2px}}
+
+
+/* Hero motion restoration: three travelling red scan streaks + role typewriter */
+.reference-response-wrap{position:relative;width:100vw;height:56px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.reference-response{position:relative;z-index:2}
+.reference-red-sweep{position:absolute;left:0;width:100%;height:1px;overflow:hidden;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#e21f32 35%,#ff4658 50%,#e21f32 65%,transparent 100%);background-size:26% 100%;background-repeat:no-repeat;background-position:-30% 0;filter:drop-shadow(0 0 4px #ff304a);animation:reference-red-travel 1.8s linear infinite}
+.reference-red-sweep.sweep-one{top:5px;animation-delay:-1.2s}
+.reference-red-sweep.sweep-two{top:50%;animation-delay:-.6s}
+.reference-red-sweep.sweep-three{bottom:5px;animation-delay:0s}
+@keyframes reference-red-travel{0%{background-position:-30% 0;opacity:0}8%{opacity:1}88%{opacity:1}100%{background-position:130% 0;opacity:0}}
+.reference-role{min-height:22px}
+.reference-role #role{display:inline-block;white-space:nowrap}
+.type-caret{display:inline-block;margin-left:3px;color:#e52d32;animation:reference-caret .72s steps(2,end) infinite}
+@keyframes reference-caret{50%{opacity:0}}
+@media(max-width:700px){.reference-response-wrap{height:52px}.reference-role{font-size:clamp(9px,2.8vw,12px)}}
+@media(prefers-reduced-motion:reduce){.reference-red-sweep,.type-caret{animation:none!important}.reference-red-sweep{opacity:.75;background-position:50% 0}}
