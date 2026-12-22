@@ -1288,3 +1288,74 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
  .fincortex-premium-card .fc-cosmos-globe{left:34%;width:116px;height:116px}
  .fincortex-premium-card .fc-asset-stack{left:64%;width:80px}
 }
+
+/* FINCORTEX art direction v3 — remove the globe completely; use a restrained market-signal composition */
+.fincortex-premium-card .fc-scene-main{overflow:hidden}
+.fincortex-premium-card .fc-scene-copy{width:47%;z-index:5}
+.fincortex-premium-card .fc-scene-title{font-size:clamp(28px,3.4vw,43px);line-height:.94;letter-spacing:-2.2px}
+.fincortex-premium-card .fc-cosmos{display:none!important}
+.fincortex-premium-card .fc-market-art{
+ position:absolute;z-index:1;right:0;top:50%;transform:translateY(-48%);
+ width:57%;height:218px;overflow:hidden;
+ border-left:1px solid #71809624;
+ background:linear-gradient(90deg,#0a1019 0%,#0b111b9c 13%,#0b111b00 100%);
+}
+.fincortex-premium-card .fc-market-glow{
+ position:absolute;inset:0;
+ background:radial-gradient(ellipse at 70% 48%,#a52f3b24 0,transparent 58%);
+}
+.fincortex-premium-card .fc-market-label{
+ position:absolute;z-index:4;top:3px;left:17px;right:12px;
+ display:flex;justify-content:space-between;gap:8px;
+ color:#d9e0e9;font:7px var(--mono);letter-spacing:1px;
+}
+.fincortex-premium-card .fc-market-label b{color:#77869a;font-weight:400;font-size:6px}
+.fincortex-premium-card .fc-chart-grid{
+ position:absolute;inset:24px 0 34px 14px;opacity:.55;
+ background-image:linear-gradient(#8b9bad16 1px,transparent 1px),linear-gradient(90deg,#8b9bad13 1px,transparent 1px);
+ background-size:100% 38px,42px 100%;
+ mask-image:linear-gradient(90deg,transparent,#000 15%,#000 90%,transparent);
+}
+.fincortex-premium-card .fc-candle-field{position:absolute;inset:42px 4px 38px 14px;opacity:.62}
+.fincortex-premium-card .fc-candle-field i{
+ position:absolute;left:var(--x);top:var(--y);height:var(--h);width:3px;
+ background:linear-gradient(#d96a70,#a93440);border-radius:2px;
+ box-shadow:0 0 7px #d94a5120;
+}
+.fincortex-premium-card .fc-candle-field i:before{
+ content:"";position:absolute;left:1px;top:-9px;height:calc(100% + 18px);width:1px;background:#d96a7080;
+}
+.fincortex-premium-card .fc-candle-field i:nth-child(3n){background:linear-gradient(#93a9b8,#536b80)}
+.fincortex-premium-card .fc-candle-field i:nth-child(3n):before{background:#93a9b880}
+.fincortex-premium-card .fc-signal-line{
+ position:absolute;z-index:3;left:10px;right:0;top:26px;width:calc(100% - 10px);height:158px;overflow:visible;
+ filter:drop-shadow(0 0 5px #e0525855);
+}
+.fincortex-premium-card .fc-signal-area{fill:url(#fcLineFade);opacity:.12}
+.fincortex-premium-card .fc-signal-stroke{fill:none;stroke:#e46a70;stroke-width:1.8;vector-effect:non-scaling-stroke}
+.fincortex-premium-card .fc-signal-line circle{fill:#f08a8f;stroke:#39141a;stroke-width:3}
+.fincortex-premium-card .fc-market-readouts{
+ position:absolute;z-index:4;left:15px;right:12px;bottom:4px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:7px;
+ padding-top:7px;border-top:1px solid #8292a51f;
+}
+.fincortex-premium-card .fc-market-readouts span{
+ display:flex;flex-direction:column;gap:3px;color:#c4ccd7;font:7px var(--mono);
+}
+.fincortex-premium-card .fc-market-readouts b{font-size:5px;letter-spacing:.65px;color:#78879a;font-weight:400}
+.fincortex-premium-card .fc-scene-bottom{position:relative;z-index:5}
+@media(max-width:650px){
+ .fincortex-premium-card .fc-scene-copy{width:48%}
+ .fincortex-premium-card .fc-scene-title{font-size:clamp(27px,7.5vw,34px)}
+ .fincortex-premium-card .fc-market-art{right:-5px;width:57%;height:205px}
+ .fincortex-premium-card .fc-market-label{left:9px;font-size:5px}
+ .fincortex-premium-card .fc-market-label b{font-size:5px}
+ .fincortex-premium-card .fc-market-readouts{left:9px;right:5px;gap:4px}
+ .fincortex-premium-card .fc-market-readouts span{font-size:5px}
+ .fincortex-premium-card .fc-market-readouts b{font-size:4px}
+ .fincortex-premium-card .fc-signal-line{left:4px;width:calc(100% - 4px)}
+}
+@media(max-width:390px){
+ .fincortex-premium-card .fc-scene-title{font-size:25px}
+ .fincortex-premium-card .fc-market-art{right:-10px;width:58%}
+}
