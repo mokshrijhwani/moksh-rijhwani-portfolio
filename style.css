@@ -522,7 +522,7 @@ html.motion-ready .motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,
 .driver-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-top:15px;text-align:center}
 .driver-stats div{display:flex;flex-direction:column;gap:3px}
 .driver-stats b{font-size:21px;line-height:1.2;color:#f5f6fa}
-.driver-stats small{font-size:7px}
+.driver-stats small{font-size:8.5px}
 .driver-details{display:flex;flex-direction:column;gap:13px}
 .driver-bio{padding:20px 21px;background:linear-gradient(145deg,#101624,#080a10 80%)}
 .driver-kicker,.pit-crew>small,.career-record>small{color:#f17b7e;font:8px var(--mono);letter-spacing:.8px}
