@@ -10,19 +10,20 @@ document.addEventListener("click",event=>{if(nav?.classList.contains("open")&&!n
 $("#year").textContent=new Date().getFullYear();
 const role=$("#role");
 if(role){
-  const fullRole="OPERATIONS & BUSINESS INTELLIGENCE ANALYST";
-  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduceMotion){role.textContent=fullRole}
-  else{
-    let position=0;
-    const typeNext=()=>{
-      role.textContent=fullRole.slice(0,position);
-      if(position<fullRole.length){position++;window.setTimeout(typeNext,48)}
-    };
-    window.setTimeout(typeNext,650);
-  }
-}
-const sections=$$("main section[id]"),links=$$(".dock nav a");
+  const titles=["OPERATIONS & BUSINESS INTELLIGENCE ANALYST","PROCESS IMPROVEMENT","HEALTHCARE OPERATIONS","WORKFLOW AUTOMATION"];
+  let titleIndex=0,position=0,removing=false;
+  role.textContent="";
+  const tick=()=>{
+    const title=titles[titleIndex];
+    position+=removing?-1:1;
+    role.textContent=title.slice(0,position);
+    let wait=removing?35:78;
+    if(!removing&&position===title.length){removing=true;wait=1700}
+    else if(removing&&position===0){removing=false;titleIndex=(titleIndex+1)%titles.length;wait=350}
+    window.setTimeout(tick,wait);
+  };
+  window.setTimeout(tick,450);
+}const sections=$$("main section[id]"),links=$$(".dock nav a");
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(link=>{const active=link.hash==="#"+entry.target.id;link.classList.toggle("active",active);if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")})}),{rootMargin:"-35% 0px -55% 0px"});sections.forEach(section=>observer.observe(section))}
 const cases={
 sla:{category:"01 / BUSINESS INTELLIGENCE",title:"SLA Performance Command Center",tags:["Power BI","Excel","KPI analytics","Data modelling"],summary:"A consolidated performance cockpit designed to make service levels, workload, trends and operational exceptions easier to interpret.",challenge:"Service performance can become difficult to manage when SLA measures, workload and exception details sit in separate reports. Leaders need a consistent view of what is on track, what is slipping and where attention is needed.",approach:"Define a consistent KPI structure, organize service measures into a management view, and use dashboard pages to move from headline performance into trends and exception detail. Excel supports preparation and validation; Power BI supports visual analysis.",features:["SLA attainment and breach visibility","Workload and case-volume monitoring","Trend comparisons across reporting periods","Exception-focused review and drill-down"],outcome:"A single review experience intended to support faster performance conversations and more focused operational follow-up.",disclaimer:"INDEPENDENT PORTFOLIO CONCEPT / SAMPLE METRICS ARE ILLUSTRATIVE."},
