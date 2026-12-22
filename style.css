@@ -1675,3 +1675,129 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
 
 /* Keep the longer team-environment label visually balanced. */
 .driver-stats > div > b{min-height:26px;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}.driver-stats > div:nth-child(2) > b{font-size:clamp(11px,1.1vw,14px);letter-spacing:-.3px}.driver-stats > div > small{display:block;min-height:18px;line-height:1.35}
+
+
+/* CAREER RECORD — premium motorsport dossier timeline */
+.career{
+  margin-top:58px;
+  padding:28px 30px 18px;
+  border:1px solid #30394d;
+  border-radius:14px;
+  background:
+    radial-gradient(ellipse at 0% 0%,#18223866,transparent 42%),
+    linear-gradient(145deg,#0d121d 0%,#090c14 58%,#080a10 100%);
+  box-shadow:0 22px 60px #0005,inset 0 1px 0 #ffffff08;
+}
+.career-head{
+  padding:0 2px 20px;
+  border-bottom:1px solid #30394b;
+}
+.career-head h3{
+  display:flex;align-items:center;gap:11px;
+  font:700 16px/1.2 var(--body);
+  letter-spacing:1.2px;
+}
+.career-head h3:before{
+  content:"";width:4px;height:18px;border-radius:3px;
+  background:var(--red);box-shadow:0 0 14px #e52d3266;
+}
+.career-head span{
+  padding:7px 10px;border:1px solid #313b50;border-radius:5px;
+  background:#111827;color:#aeb8ca;
+  font:9px var(--mono);letter-spacing:1px;
+}
+.career article{
+  grid-template-columns:148px minmax(0,1fr) 34px;
+  gap:18px;
+  margin-top:13px;
+  padding:20px 16px 20px 0;
+  border:1px solid #252e40;
+  border-radius:10px;
+  background:linear-gradient(105deg,#111827b8,#0b101a 62%,#0b0e16);
+  transition:border-color .22s ease,transform .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.career article:hover{
+  transform:translateX(3px);
+  border-color:#58647a;
+  background:linear-gradient(105deg,#151e2e,#0c111b 65%,#0c1019);
+  box-shadow:0 10px 28px #0004;
+}
+.career article:before{
+  left:147px;top:16px;bottom:16px;
+  width:1px;background:linear-gradient(transparent,#536078 12%,#536078 88%,transparent);
+}
+.career article:after{
+  left:142px;top:27px;width:11px;height:11px;
+  border:2px solid #e65b63;background:#101724;
+  box-shadow:0 0 0 4px #e65b6318,0 0 13px #e65b6340;
+}
+.career time{
+  align-self:start;
+  margin:2px 0 0 3px;
+  padding:7px 9px;
+  border:1px solid #343d51;border-radius:5px;
+  background:#0b111c;
+  color:#e8898e;
+  font:8px/1.5 var(--mono);
+  letter-spacing:.45px;
+}
+.career article>div{padding-left:7px;min-width:0}
+.career h4{
+  color:#f3f5fa;
+  font:700 17px/1.35 var(--body);
+  letter-spacing:-.25px;
+}
+.career article b{
+  margin-top:7px;
+  color:#f0787e;
+  font:500 9px/1.6 var(--mono);
+  letter-spacing:.15px;
+}
+.career article p{
+  max-width:680px;
+  margin:8px 0 0;
+  color:#aab3c3;
+  font:11px/1.75 var(--body);
+}
+.career article>i{
+  align-self:start;
+  display:grid;place-items:center;
+  width:29px;height:29px;
+  padding:0;margin:0;
+  border:1px solid #30394b;border-radius:7px;
+  background:#111827;color:#8f9bb0;
+  font:9px var(--mono);
+}
+@media(max-width:800px){
+  .career{padding:24px 22px 16px}
+  .career article{grid-template-columns:130px minmax(0,1fr) 30px;gap:15px}
+  .career article:before{left:129px}
+  .career article:after{left:124px}
+}
+@media(max-width:650px){
+  .career{margin-top:36px;padding:19px 14px 12px;border-radius:11px}
+  .career-head{align-items:center;padding:0 2px 16px}
+  .career-head h3{font-size:14px}
+  .career-head span{font-size:7px;padding:6px 7px}
+  .career article{
+    grid-template-columns:minmax(0,1fr) 29px;
+    gap:6px;
+    margin-top:10px;
+    padding:16px 11px 16px 25px;
+  }
+  .career article:before{left:11px;top:15px;bottom:15px}
+  .career article:after{left:6px;top:23px;width:10px;height:10px}
+  .career time{
+    grid-column:1;
+    display:inline-block;
+    justify-self:start;
+    margin:0 0 4px;
+    padding:5px 7px;
+    font-size:7px;
+  }
+  .career article>div{grid-column:1;padding:0}
+  .career h4{font-size:15px}
+  .career article b{font-size:8px;line-height:1.6}
+  .career article p{font-size:10px;line-height:1.7}
+  .career article>i{grid-column:2;grid-row:1 / span 2;width:25px;height:25px;font-size:8px}
+}
