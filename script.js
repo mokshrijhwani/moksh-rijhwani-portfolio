@@ -94,6 +94,63 @@ window.addEventListener("offline",updateDiagnostics);
 (navigator.connection||navigator.mozConnection||navigator.webkitConnection)?.addEventListener?.("change",updateDiagnostics);
 if(memoryMetric)window.setInterval(updateDiagnostics,5000);
 
+
+/* Career record detail dialogs — responsibilities and outcomes sourced from the CV. */
+const careerDialog=$("#career-dialog");
+const careerProfiles={
+  clinic:{
+    number:"01",period:"MAY 2021 — PRESENT",company:"Arthritis Clinic of Cypress & Katy",
+    role:"Operations & Business Intelligence Analyst · USA Remote",
+    points:[
+      "Led operational excellence and business intelligence across a remote healthcare operations environment, managing a cross-functional team.",
+      "Recovered SLA compliance from 68% to over 90% through data-driven operational changes and Root Cause Analysis, while reducing Tier-1 escalations by 43%.",
+      "Built Power BI dashboards and automated executive reporting, cutting manual data compilation by 50% and saving 20+ hours per week.",
+      "Analysed operational datasets with SQL to reduce turnaround time by 25% and increase workforce productivity by 22%.",
+      "Partnered with billing, clinical and executive leadership to align workflows with financial targets and improve reporting accuracy and customer experience."
+    ]
+  },
+  yahoo:{
+    number:"02",period:"SEP 2018 — APR 2021",company:"Yahoo Small Business",
+    role:"Technical Subject Matter Expert · CRM Services",
+    points:[
+      "Owned performance analytics, operational trend reporting and workload forecasting for customer operations.",
+      "Analysed historical support data using Advanced Excel and introduced process improvements that reduced recurring technical incidents by 25%.",
+      "Built data-backed workload forecasting models to improve staff scheduling and workforce allocation efficiency by 15%.",
+      "Developed Standard Operating Procedures around customer friction points, reducing repeat customer contacts by 20%."
+    ]
+  },
+  flipkart:{
+    number:"03",period:"JUL 2017 — AUG 2018",company:"Flipkart",
+    role:"Customer Operations Executive · CRM Services",
+    points:[
+      "Managed high-volume logistics and transaction-verification analytics in an e-commerce operations environment.",
+      "Monitored delivery performance data and performed root-cause analysis on transit delays, reducing delivery-related escalations by 20%.",
+      "Supervised complex payment validation and transaction-verification workflows, maintaining operational accuracy above 95%."
+    ]
+  }
+};
+function openCareerProfile(key){
+  const profile=careerProfiles[key];
+  if(!profile||!careerDialog)return;
+  $("#career-dialog-number").textContent=profile.number;
+  $("#career-dialog-period").textContent=profile.period;
+  $("#career-dialog-title").textContent=profile.company;
+  $("#career-dialog-role").textContent=profile.role;
+  const list=$("#career-dialog-points");
+  list.replaceChildren(...profile.points.map(point=>{const li=document.createElement("li");li.textContent=point;return li;}));
+  careerDialog.showModal();
+}
+$(".career-entry[data-career]").forEach(entry=>{
+  entry.addEventListener("click",()=>openCareerProfile(entry.dataset.career));
+  entry.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();openCareerProfile(entry.dataset.career);}
+  });
+});
+$(".career-dialog-close")?.addEventListener("click",()=>careerDialog?.close());
+careerDialog?.addEventListener("click",event=>{
+  if(event.target===careerDialog)careerDialog.close();
+});
+
 const form=$("#contact-form");
 form?.addEventListener("submit",async event=>{event.preventDefault();if(!form.reportValidity())return;const button=$("button[type=submit]",form),status=$("#form-status"),original=button.innerHTML;button.disabled=true;button.textContent="SENDING…";status.textContent="";
 try{const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{throw new Error("The contact service returned an unreadable response.")}const rejected=data.success===false||data.success==="false"||data.success===0;if(!response.ok||rejected)throw new Error(data.message||"Message delivery could not be confirmed.");form.reset();status.textContent="Thank you. Your message has been sent.";button.textContent="MESSAGE SENT ✓"}catch(error){status.textContent="We couldn't confirm delivery. Please email mokshrijhwani@gmail.com directly.";button.textContent="PLEASE TRY AGAIN ↗";console.error("Portfolio contact form:",error)}finally{setTimeout(()=>{button.disabled=false;button.innerHTML=original},4000)}});
