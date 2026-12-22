@@ -1875,3 +1875,15 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
   .career-dialog li{font-size:11px;padding:11px 0 11px 20px}
   .career-dialog-bottom{padding:12px 16px;font-size:6px}
 }
+
+
+/* Career dialog fallback: keep the popup visible even if native modal APIs fail. */
+.career-dialog.career-dialog-fallback{
+  display:block;position:fixed;z-index:99999;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  margin:0;
+}
+body:has(.career-dialog.career-dialog-fallback)::before{
+  content:"";position:fixed;inset:0;z-index:99998;
+  background:#02040bd9;backdrop-filter:blur(9px);
+}
