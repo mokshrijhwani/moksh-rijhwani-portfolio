@@ -137,16 +137,27 @@ function openCareerProfile(key){
   $("#career-dialog-title").textContent=profile.company;
   $("#career-dialog-role").textContent=profile.role;
   const list=$("#career-dialog-points");
-  list.replaceChildren(...profile.points.map(point=>{const li=document.createElement("li");li.textContent=point;return li;}));
-  careerDialog.showModal();
+  list.replaceChildren(...profile.points.map(point=>{
+    const li=document.createElement("li");
+    li.textContent=point;
+    return li;
+  }));
+  try{
+    if(!careerDialog.open)careerDialog.showModal();
+  }catch(error){
+    console.error("Career dialog fallback:",error);
+    careerDialog.setAttribute("open","");
+    careerDialog.classList.add("career-dialog-fallback");
+  }
 }
-document.addEventListener("click",event=>{
-  const entry=event.target.closest(".career-entry[data-career]");
-  if(entry)openCareerProfile(entry.dataset.career);
-});
-document.addEventListener("keydown",event=>{
-  const entry=event.target.closest?.(".career-entry[data-career]");
-  if(entry&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openCareerProfile(entry.dataset.career);}
+$$(".career-entry[data-career]").forEach(entry=>{
+  entry.addEventListener("click",()=>openCareerProfile(entry.dataset.career));
+  entry.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      openCareerProfile(entry.dataset.career);
+    }
+  });
 });
 $(".career-dialog-close")?.addEventListener("click",()=>careerDialog?.close());
 careerDialog?.addEventListener("click",event=>{
