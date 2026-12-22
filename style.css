@@ -1218,3 +1218,73 @@ html.motion-ready .skill-grid .skill-card .spec-gauge-fill{transform:scaleX(1)}
  .fc-scene-top,.fc-scene-bottom{font-size:5px;letter-spacing:.55px}
 }
 @media(max-width:390px){.fc-scene-title{font-size:25px}.fc-node-two{display:none}.fc-scene-bottom{font-size:5px}}
+
+
+/* FINCORTEX banner refinement: quieter copy, cleaner globe, no orbit/axis clutter */
+.fincortex-premium-card .fincortex-project-visual{
+  background:radial-gradient(ellipse at 76% 48%,#17283a 0%,#0d1724 32%,transparent 62%),linear-gradient(120deg,#080b12,#0a1019 58%,#080b12);
+}
+.fincortex-premium-card .fc-scene-top b{color:#8795aa}
+.fincortex-premium-card .fc-scene-copy{width:49%;padding-left:8px}
+.fincortex-premium-card .fc-scene-title{font-size:clamp(27px,3.35vw,42px);line-height:.94;letter-spacing:-2.1px}
+.fincortex-premium-card .fc-scene-copy p{font-size:7px;letter-spacing:1.1px;color:#a1adbd}
+.fincortex-premium-card .fc-scene-rule{margin-top:14px}
+.fincortex-premium-card .fc-cosmos{right:0;width:57%;height:230px;perspective:none}
+.fincortex-premium-card .fc-cosmos-halo{width:190px;height:190px;background:radial-gradient(circle,#45627d25 0,#243e5920 48%,transparent 72%);filter:blur(12px)}
+.fincortex-premium-card .fc-cosmos-globe{
+  left:43%;width:158px;height:158px;border:1px solid #8da7c16b;
+  background:radial-gradient(circle at 29% 24%,#8299ad 0%,#526c83 12%,#29445d 34%,#14283c 65%,#091321 100%);
+  box-shadow:inset -24px -15px 35px #02060dcc,inset 9px 8px 24px #d2e4f02b,0 0 34px #4d789b35;
+}
+.fincortex-premium-card .fc-globe-lines{
+  inset:0;opacity:.7;transform:none;border-radius:50%;background:none;
+}
+.fincortex-premium-card .fc-globe-lines:before{
+  content:"";position:absolute;left:-12%;right:-12%;top:20%;height:60%;
+  border:1px solid #c0d2e044;border-radius:50%;
+  box-shadow:0 -18px 0 -17px #c0d2e044,0 18px 0 -17px #c0d2e044;
+}
+.fincortex-premium-card .fc-globe-lines:after{
+  content:"";position:absolute;top:-8%;bottom:-8%;left:23%;right:23%;
+  border-left:1px solid #c0d2e044;border-right:1px solid #c0d2e044;border-radius:50%;
+  box-shadow:inset 15px 0 0 -14px #c0d2e033,inset -15px 0 0 -14px #c0d2e033;
+}
+.fincortex-premium-card .fc-globe-shade{
+  background:radial-gradient(ellipse at 28% 22%,transparent 0 24%,#06101d20 48%,#02060dc9 100%),linear-gradient(115deg,transparent 42%,#a8c2d51c 53%,transparent 67%);
+}
+.fincortex-premium-card .fc-globe-highlight{
+  position:absolute;inset:5%;border-radius:50%;
+  background:linear-gradient(135deg,#ffffff13,transparent 34% 70%,#02050c45);
+  pointer-events:none;
+}
+.fincortex-premium-card .fc-asset-stack{
+  position:absolute;z-index:4;left:72%;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:10px;width:112px;
+}
+.fincortex-premium-card .fc-asset-stack span{
+  display:flex;align-items:center;gap:8px;padding-bottom:6px;
+  border-bottom:1px solid #8295aa28;color:#e05258;
+  font:6px var(--mono);letter-spacing:.5px;
+}
+.fincortex-premium-card .fc-asset-stack b{color:#b5c0cf;font-weight:500;white-space:nowrap}
+.fincortex-premium-card .fc-scene-bottom{color:#9aa6b7}
+.fincortex-premium-card .fc-scene-bottom>span i{color:#e05258}
+.fincortex-premium-card:hover .fc-cosmos-globe{box-shadow:inset -24px -15px 35px #02060dcc,inset 9px 8px 24px #d2e4f03b,0 0 42px #4d789b4d}
+@media(prefers-reduced-motion:no-preference){
+ .fincortex-premium-card .fc-cosmos-globe{animation:fcGlobeBreath 9s ease-in-out infinite alternate}
+}
+@media(max-width:650px){
+ .fincortex-premium-card .fc-scene-copy{width:48%;padding-left:1px}
+ .fincortex-premium-card .fc-scene-title{font-size:clamp(27px,7.6vw,34px)}
+ .fincortex-premium-card .fc-cosmos{right:-8px;width:58%;height:205px}
+ .fincortex-premium-card .fc-cosmos-globe{left:38%;width:128px;height:128px}
+ .fincortex-premium-card .fc-asset-stack{left:67%;width:85px;gap:8px}
+ .fincortex-premium-card .fc-asset-stack span{font-size:5px}
+ .fincortex-premium-card .fc-asset-stack b{font-size:5px}
+}
+@media(max-width:390px){
+ .fincortex-premium-card .fc-scene-title{font-size:25px}
+ .fincortex-premium-card .fc-cosmos{right:-16px;width:59%}
+ .fincortex-premium-card .fc-cosmos-globe{left:34%;width:116px;height:116px}
+ .fincortex-premium-card .fc-asset-stack{left:64%;width:80px}
+}
